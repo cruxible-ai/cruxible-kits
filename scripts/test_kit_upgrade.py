@@ -17,10 +17,23 @@ from pathlib import Path
 from cruxible_client.kits import read_kit_directory
 
 from build_kit import ROOT, Session
-from kits import install
+from kits import _index_urls, install
 
 PREVIOUS = "c5b6b0e654f59090e9c756f8f4c78cd2dea85eec"
 FLEET = Path("kits/iot-fleet")
+
+
+def test_index_override_keeps_private_indexes_separate(monkeypatch) -> None:
+    monkeypatch.setenv(
+        "CRUXIBLE_KIT_CHECK_PROVIDER_INDEX_URL", "https://private.test/simple/"
+    )
+    assert _index_urls(None) == ("https://private.test/simple/",)
+    assert _index_urls(["https://pypi.org/simple"]) == (
+        "https://pypi.org/simple",
+        "https://files.pythonhosted.org/",
+    )
+    private = ["file:///index/", "https://wheels.test/"]
+    assert _index_urls(private) == tuple(private)
 
 
 def _previous_release(root: Path) -> Path:

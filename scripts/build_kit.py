@@ -71,7 +71,9 @@ def capture_write(name: str, record: dict[str, Any]) -> dict[str, Any]:
 class Session:
     """One scratch state root, daemon, workspace and command log."""
 
-    def __init__(self, root: Path, *, provider_index_url: str | None = None) -> None:
+    def __init__(
+        self, root: Path, *, provider_index_urls: tuple[str, ...] = ()
+    ) -> None:
         self.root = root.resolve()
         self.root.mkdir(parents=True, exist_ok=False, mode=0o700)
         self.workspace = self.root / "workspace"
@@ -80,7 +82,7 @@ class Session:
         self.socket = self.root / "d.sock"
         if len(os.fsencode(self.socket)) >= 104:
             raise ValueError("Choose a shorter scratch path for the Unix socket")
-        self.provider_index_url = provider_index_url
+        self.provider_index_urls = provider_index_urls
         home = self.root / "home"
         home.mkdir()
         self.env = {
@@ -144,11 +146,11 @@ class Session:
                 env=self.env,
                 check=True,
             )
-        if self.provider_index_url:
+        if self.provider_index_urls:
             config = self.state / "daemon/provider-runtime.json"
             config.parent.mkdir(parents=True, exist_ok=True)
             config.write_text(
-                json.dumps({"provider_index_urls": [self.provider_index_url]})
+                json.dumps({"provider_index_urls": self.provider_index_urls})
             )
         with (self.root / "daemon.log").open("wb") as log:
             self.daemon = subprocess.Popen(

@@ -283,7 +283,7 @@ def install(
 
 
 def _check_install(
-    directory: Path, bundle: KitBundle, provider_index_url: str | None
+    directory: Path, bundle: KitBundle, provider_index_urls: tuple[str, ...]
 ) -> None:
     from build_kit import Session, definition_write
     from cruxible_client.contracts.kit_recipes import (
@@ -293,7 +293,9 @@ def _check_install(
     from cruxible_client.kits import kit_automation_template
 
     with tempfile.TemporaryDirectory(prefix="kits-") as scratch:
-        session = Session(Path(scratch) / "run", provider_index_url=provider_index_url)
+        session = Session(
+            Path(scratch) / "run", provider_index_urls=provider_index_urls
+        )
         try:
             session.start()
             session.initialize()
@@ -322,7 +324,7 @@ def _check_install(
 
 
 def check(
-    names: list[str], directories: list[Path], provider_index_url: str | None
+    names: list[str], directories: list[Path], provider_index_urls: tuple[str, ...]
 ) -> int:
     local = {path.name: path for path in _kits()}
     unknown = set(names) - local.keys()
@@ -358,7 +360,7 @@ def check(
             stale = _reference_problems(directory) if directory in selected else []
             if stale:
                 raise ValueError("; ".join(stale))
-            _check_install(directory, bundle, provider_index_url)
+            _check_install(directory, bundle, provider_index_urls)
         except Exception as error:  # noqa: BLE001 - report every kit, then fail
             failures += 1
             print(f"FAIL {directory.name}: {error}", file=sys.stderr)
@@ -406,6 +408,18 @@ def publish(*, dry_run: bool) -> int:
     return 1 if failures else 0
 
 
+def _index_urls(options: list[str] | None) -> tuple[str, ...]:
+    """Pin the requested index and any separate hosts serving its locked wheels."""
+    urls = (
+        options or os.environ.get("CRUXIBLE_KIT_CHECK_PROVIDER_INDEX_URL", "").split()
+    )
+    # Core defaults include the wheel host for PyPI's Simple API. An explicit
+    # PyPI URL must work identically, without adding PyPI to a private index.
+    if any(url.rstrip("/") == "https://pypi.org/simple" for url in urls):
+        urls = [*urls, "https://files.pythonhosted.org/"]
+    return tuple(dict.fromkeys(urls))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -422,14 +436,15 @@ def main() -> int:
     )
     checking.add_argument(
         "--provider-index-url",
-        default=os.environ.get("CRUXIBLE_KIT_CHECK_PROVIDER_INDEX_URL"),
+        action="append",
+        help="provider index or locked wheel origin (repeatable)",
     )
     commands.add_parser("files")
     publishing = commands.add_parser("publish")
     publishing.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     if args.command == "check":
-        return check(args.kit, args.kit_dir, args.provider_index_url)
+        return check(args.kit, args.kit_dir, _index_urls(args.provider_index_url))
     if args.command == "files":
         return files()
     return publish(dry_run=args.dry_run)
