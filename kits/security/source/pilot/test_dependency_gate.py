@@ -1292,7 +1292,7 @@ def test_a_confirmed_exposure_clears_when_the_sbom_drops_the_component_and_next_
     assert query_rows(instance, triage.CONFIRMED) == []
     assert not {r for r in exposures(instance) if r[1] == CORE}
     stale = _next_rows(instance, tmp_path, "claim_dependency_stale")
-    assert [row.subject_identity for row in stale] == [f"Claim:{claim}"], stale
+    assert [row.detail["claim"] for row in stale] == [claim], stale
     (entry,) = stale[0].detail["stale_inputs"]
     assert entry["subject_end"] == f"Subject:{inventory.OCCURRENCE}/{occurrence}"
 
@@ -1346,7 +1346,7 @@ def test_upgrading_a_package_moves_its_app_judgment_out_of_the_current_track_rec
         APP_REASON,
     )
     stale = _next_rows(instance, tmp_path, "claim_dependency_stale")
-    assert [row.subject_identity for row in stale] == [f"Claim:{claim}"], stale
+    assert [row.detail["claim"] for row in stale] == [claim], stale
     (entry,) = stale[0].detail["stale_inputs"]
     assert entry["subject_end"] == f"Subject:{inventory.OCCURRENCE}/{occurrence}"
 
@@ -1542,8 +1542,9 @@ def test_a_judgment_pinned_to_the_assets_exposure_resurfaces_when_the_exposure_c
     )
     assert flipped.status == "accepted", flipped
     stale = _next_rows(instance, tmp_path, "claim_dependency_stale")
-    assert [row.subject_identity for row in stale] == [f"Claim:{claim}"], stale
-    assert exposure in json.dumps(stale[0].detail), stale[0].detail
+    assert [row.detail["claim"] for row in stale] == [claim], stale
+    (pin,) = stale[0].detail["stale_inputs"]
+    assert pin["source_claim_identity"] == f"{assets.ASSET}/{ASSET}#exposure"
     # The judgment stands (no Line retires it): still current, now flagged by next.
     assert [r["cve_id"] for r in query_rows(instance, triage.APP_JUDGMENTS)] == [LOG4SHELL]
 
