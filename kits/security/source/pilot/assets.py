@@ -41,7 +41,7 @@ ASSET = "it.asset"
 INVENTORY_ASSET = "security.inventory.asset"
 INVENTORY = "security.inventory"
 ENVIRONMENTS = ("prod", "staging", "dev")
-#: Ordered enums (core 0.6.0, ``ordered: true``): members ascend in rank, lowest
+#: Ordered enums (core 0.8.1, ``ordered: true``): members ascend in rank, lowest
 #: first, so ``exposure >= internal`` matches internal and internet, and
 #: ``-exposure`` / ``-criticality`` sort the most exposed / most critical first.
 EXPOSURES = ("isolated", "internal", "internet")

@@ -41,39 +41,36 @@ Before planning, starting, resuming, or reporting status:
   change explicitly after user confirmation.
 - Pin downstream roadmap items or decisions to the upstream Claims they rest
   on using `based_on=[...]`, and cite workspace files or Markdown sections via
-  `FileEvidence(file="PATH#EXACT_TEXT")` or `cx.section(...)`. That way an
+  `cite("PATH", match="EXACT_TEXT")` or `cite("PATH", section=("Heading",))`. That way an
   upstream change wakes only the dependent items in `cruxible next`.
 
 ## 3. Author through the typed Python SDK
 
-Use `cruxible python` with the generated `.cruxible/world.pyi` stub so kind
-names, fields, and enum values are checked before hitting the ledger:
+Use Core 0.8.1's `cruxible python` with the generated `.cruxible/schema.py`.
+Run `cruxible stub --out .cruxible/schema.py` after installing the kit.
+Use `tx.put` for a new Subject and `tx.update` for a partial change.
+For example, preview this update using a real decision, item and notes section.
 
-```bash
-cruxible python --check - <<'PY'
-from typing import TYPE_CHECKING, cast
-from cruxible_client import Cruxible
-
-if TYPE_CHECKING:
-    from world import World
+```python
+from cruxible_client import Cruxible, Ref, cite
+from schema import Decision, RoadmapItem
 
 with Cruxible.connect() as cx:
-    w = cast("World", cx.world())
-    res = w.write(
-        w.dev.roadmap_item["example-slug"].edit(
+    decision = cx.get(Decision, "primary-database")
+    with cx.tx(because="Record verified work.", dry_run=True) as tx:
+        tx.update(
+            Ref(RoadmapItem, "connection-pool-tuning"),
             implementation_state="completed",
-            reconciliation_note="Implemented and verified in commit abc1234.",
-        ),
-        because="Reconcile completed roadmap item after verification.",
-        dry_run=True,
-    )
-    print(res)
-PY
+            reconciliation_note="Verified pool tuning under load.",
+            cite=cite("NOTES.md", section=("Verification", "Load test")),
+            based_on=[(decision, "standing")],
+        )
+    print(tx.receipt)
 ```
 
-Run `--check` and `dry_run=True` first, inspect the changeset, then submit with
-`dry_run=False`. Under `independent_approval_required`, never self-approve;
-hand the open proposal ID to the reviewer principal.
+Run `cruxible python --check SCRIPT`, then `cruxible python SCRIPT` for the
+dry run. After review, submit with `dry_run=False`. Under independent approval,
+hand the proposal ID to the reviewer. Verify acceptance before reporting completion.
 
 ## 4. Reconcile once per coherent milestone
 

@@ -17,167 +17,167 @@
       "path": "capture-contracts/playbill.coordinator-self-source-v1.json"
     },
     {
-      "artifact_digest": "sha256:0de3e967d04fd283d91792d69d805a037aac3ff119085a74d169b4d579ae92fc",
+      "artifact_digest": "sha256:a297437c829e14c126943b942e9c4a60378dad61f0e44a5ce884506b86359d63",
       "path": "claim-types/fleet.anomaly/asset.json"
     },
     {
-      "artifact_digest": "sha256:0bc2800f36244ba01fa9dd3573369d56d6705249d56ef282f8bff5c2d908a461",
+      "artifact_digest": "sha256:b363f32d525e50df9009da658385bb9c143b5fefa2f38b37adf8df6270291bd2",
       "path": "claim-types/fleet.anomaly/disposition.json"
     },
     {
-      "artifact_digest": "sha256:c54ada912078754844b1bdd0b5975eac1c40fc3526fb8c3fec08ea97fd2bb36b",
+      "artifact_digest": "sha256:2ebecff1e2cbd6c5cd6a373d7499b5f464067731941f84266757269f42ee242f",
       "path": "claim-types/fleet.anomaly/justification.json"
     },
     {
-      "artifact_digest": "sha256:2db038c2faca5fc7ea5b2bf065da8bd7d06f8ac355e24b0e173cc5e975d14c7a",
+      "artifact_digest": "sha256:e2f48bcdea4525fa39c1c1224514e4b9cc899104df494fd7c0adce744908d475",
       "path": "claim-types/fleet.anomaly/metric.json"
     },
     {
-      "artifact_digest": "sha256:30c3d9a33651c81ae72fd56cab78c70dc2936740ab4634239a785e9b7276211a",
+      "artifact_digest": "sha256:ab7c8c1bebba71d1895c252bad2343406a606221ff3acf4fb106eb649986576d",
       "path": "claim-types/fleet.anomaly/name.json"
     },
     {
-      "artifact_digest": "sha256:cb9443f7a4036faeb93f578dbb8fe3f7f874a2aee78bb8e47e83105efe217f8f",
+      "artifact_digest": "sha256:c1002db0236bf753c87169e404d6251a52ad2c9be878e3511af0d9326af27266",
       "path": "claim-types/fleet.anomaly/severity.json"
     },
     {
-      "artifact_digest": "sha256:2ad35bca4bb8e81c4b81a26b9fa9ad918f3dbfb8e88752475f89660bce65da42",
+      "artifact_digest": "sha256:9f3a9d0f2cb3a438336e9d81827b2b485f08f62cbec7742a0be60675a54c782b",
       "path": "claim-types/fleet.asset/asset_type.json"
     },
     {
-      "artifact_digest": "sha256:be0dc1ecff9c80d1e9af31f193270d46faa4d9f09608b904a7870465d9b0d79a",
+      "artifact_digest": "sha256:d412d1325c9f6a4794a4a7bd1ec37a084a8bcb29d2df6b16c6595b0ebafa737f",
       "path": "claim-types/fleet.asset/condition.json"
     },
     {
-      "artifact_digest": "sha256:86a5e22a57d0c1951c4e59c3260c1a4045b5023bcb656e3ea7a510adf917cdb2",
+      "artifact_digest": "sha256:38f960fe6af7223efc6b3ae1ba05d953fdd900a30d49f26d62974719f5610e07",
       "path": "claim-types/fleet.asset/criticality.json"
     },
     {
-      "artifact_digest": "sha256:c9c36983a389895931cfe2a8e906262ff497bb0e2125041eb017ff240f9f03ce",
+      "artifact_digest": "sha256:8e21819b431f96728cdb4649647a63cf9b58a36cada9fb58250cab96264dba9d",
       "path": "claim-types/fleet.asset/firmware.json"
     },
     {
-      "artifact_digest": "sha256:f1f16c111616bc2127ab6941e84d8605be60fcb2321e2583ab3e08cc0d806dfd",
+      "artifact_digest": "sha256:d7a2cec4d5315c07e896b9ca895bf7f697bc545f1efc2b38b2d256ce822793b2",
       "path": "claim-types/fleet.asset/last_inspected.json"
     },
     {
-      "artifact_digest": "sha256:5559e9f8a3c8e3e362ab378591f11fa622bbd5d14fe11066b3771eb55e9ca585",
+      "artifact_digest": "sha256:4f2187a028639e548902eae0a6a6969804bbb90d135d99778d8c8aad267e69ce",
       "path": "claim-types/fleet.asset/model.json"
     },
     {
-      "artifact_digest": "sha256:5806ec959a9a3a52e032ea0b860cd3e963ba5293291cc4cdecacb32a7c053c6f",
+      "artifact_digest": "sha256:a770ce08ce23b186432cb4e762a3ab98e7194544a0fa4bdaa0bffee1e05299c5",
       "path": "claim-types/fleet.asset/name.json"
     },
     {
-      "artifact_digest": "sha256:a5c2d4a9e32fc1c24112a4aa7994400875bff8e6e7de6ee81695197afd066204",
+      "artifact_digest": "sha256:f439fc0f5ac5743edda7ebb3ef2c3f3b4bb512c92065321f8058a819ac06d19b",
       "path": "claim-types/fleet.asset/operating_state.json"
     },
     {
-      "artifact_digest": "sha256:8958d00d029ccb12c1084865d6af2a37554065c6689f04b617371dd9e18e11ac",
+      "artifact_digest": "sha256:17e51004b86e33e99dbfc08759dd8ef3fde4e9658f482aaf37599f4213cd7d78",
       "path": "claim-types/fleet.asset/site.json"
     },
     {
-      "artifact_digest": "sha256:34b349c741480ab16c0377249b0496367be747724d3ade81922f54ea6eb4fc8f",
+      "artifact_digest": "sha256:c4b76c0865267c4e81cc3bd95676b8bcdb67b13759928878f6ee46146a5c9332",
       "path": "claim-types/fleet.baseline/asset.json"
     },
     {
-      "artifact_digest": "sha256:0d54128aea3fb2d19a703a4a98b10c1812a932aa0bea0fc7876a089b50b1356e",
+      "artifact_digest": "sha256:bbe8ee15e3b9517883b787a24d28030961e9e0a7bbe90bc6def81ef8dab45a6d",
       "path": "claim-types/fleet.baseline/high.json"
     },
     {
-      "artifact_digest": "sha256:025fe341702b8e9d341b5b33f3feb1937318ad8f720de51cacf34d2b31028b48",
+      "artifact_digest": "sha256:33014c92e1eb7f31f917da0b375da0db433b988eafbf56cad472a9508c2b7a2a",
       "path": "claim-types/fleet.baseline/low.json"
     },
     {
-      "artifact_digest": "sha256:6251c483b83add9c0139b0f4f5f4ec1bbf9ba781b2473aa25a4e70d0643ca8f6",
+      "artifact_digest": "sha256:95794ad73af5310f8761753c0d6c0b0f336baebbddd86d5067f3990c5de98bf0",
       "path": "claim-types/fleet.baseline/metric.json"
     },
     {
-      "artifact_digest": "sha256:5ee922dc3473760e85457d3241b4120150e5840e8f4d6a2469128fe35238dc48",
+      "artifact_digest": "sha256:d6ac1f1b47affee9673b4890d793e5ab960378d9d9631a538978924dc7518ca3",
       "path": "claim-types/fleet.baseline/status.json"
     },
     {
-      "artifact_digest": "sha256:02c7c6294e325c65fa38c06798ba3d08ca3bbd02acc988cf1e15a36e235b148d",
+      "artifact_digest": "sha256:b9b008b154e1809915caafb7579a1422c51e16580d44d5ad67ad73f6c0c01610",
       "path": "claim-types/fleet.baseline/unit.json"
     },
     {
-      "artifact_digest": "sha256:fae114b33e8d689cb478ca5fddca3c8bacb8686fb44feb2253b1949216cdbe34",
+      "artifact_digest": "sha256:4ff637f860b7dda7c93c3e5b52744db15bf21fa946199d982cce24dac6c370f6",
       "path": "claim-types/fleet.firmware/applies_to.json"
     },
     {
-      "artifact_digest": "sha256:1ce3e7ca1fb147231841b0b8ae697764812221639ca51f59e8806c2ea7950d9f",
+      "artifact_digest": "sha256:3e52397b9758f495ecaa77784f367672983c7a9cdffac92e6ca32e48cef05c41",
       "path": "claim-types/fleet.firmware/name.json"
     },
     {
-      "artifact_digest": "sha256:fc25461fbad983167c3b175a185c9000bd4710cdbab7ccfa9301ccf2e67437c0",
+      "artifact_digest": "sha256:dd58acee637a1a1c995b18aae26ceb4066fe83eef753c5c4e95701c1e27585da",
       "path": "claim-types/fleet.firmware/status.json"
     },
     {
-      "artifact_digest": "sha256:a9b7d92188bad7e133bf869799f27208d079b08c22887ba0373609d18d188361",
+      "artifact_digest": "sha256:32480ddb521c606bb60479bf57ff2fe49fe784ed8fbc6f233521baa2284cf1e5",
       "path": "claim-types/fleet.firmware/vendor.json"
     },
     {
-      "artifact_digest": "sha256:32ddb5b924c655a453a0e24b46d7f7183ca4b79c622331ca25fe2f58b2daf0b2",
+      "artifact_digest": "sha256:93431f71948db2a980765d2ced240e288498674b000798b0cb8df5bc2f892952",
       "path": "claim-types/fleet.firmware/version.json"
     },
     {
-      "artifact_digest": "sha256:823e009c8861252602b7ec1397ddaa731dd660d79f6395a026711e0953b1fcab",
+      "artifact_digest": "sha256:c57281023489e857af46dd81c27b1e8ec5f62bd9cc057be7e5dbf142c0a4c021",
       "path": "claim-types/fleet.maintenance/asset.json"
     },
     {
-      "artifact_digest": "sha256:a38af1980efb8b2b389611c6d8f5c008d0b7796edc3e5e9caad070df7895dd96",
+      "artifact_digest": "sha256:e50e3dbf09b13db6f312d62c3c91de2349363ff9e4a43de202f0d775d39c5088",
       "path": "claim-types/fleet.maintenance/kind.json"
     },
     {
-      "artifact_digest": "sha256:7b00bb53f393ca745f03c0f171954dce512d0c88296aac57c1f77a532a58754f",
+      "artifact_digest": "sha256:943f6c320a32beb2c4c7fd7931df3cc5c7bfab9d14ea3b3cf02480f07d85ba79",
       "path": "claim-types/fleet.maintenance/name.json"
     },
     {
-      "artifact_digest": "sha256:e89e5a63e95e26bde226f67712f596bb5322ca27ee52c9b5d93d2ea5b80b460e",
+      "artifact_digest": "sha256:5342b6de7430c2b6fa4b4121748b43bd825deb1b5df926897116f5a724343ce5",
       "path": "claim-types/fleet.maintenance/performed_on.json"
     },
     {
-      "artifact_digest": "sha256:6f7d145f2de0eeea8938fa335fbc079340303aa18ed1802d9653a6394e01b75d",
+      "artifact_digest": "sha256:60a8e1c627b8bc677df45a0ce358c2022b93889091192ab32ba0211ce61c2ba9",
       "path": "claim-types/fleet.maintenance/resolves.json"
     },
     {
-      "artifact_digest": "sha256:7f7c566a76438136470046fed130554a0313b6985246f876ea2bd24b84fa5581",
+      "artifact_digest": "sha256:c7699c1a7bf234382a2f7ae415d9208865526c66258386ed258980c4e28d1820",
       "path": "claim-types/fleet.maintenance/status.json"
     },
     {
-      "artifact_digest": "sha256:0d336c5ce0eed924c9cd69da9164c744b1af9d994e71e123a27b9d070c9f316d",
+      "artifact_digest": "sha256:76d8c2391a31e5e148540612b6168509c6565c67fcf984289a7f95d5c11f7c85",
       "path": "claim-types/fleet.sensor/firmware.json"
     },
     {
-      "artifact_digest": "sha256:7221ee8836e91867e47dd2546e823c0b1b548937f6865f1d3c5d387fd75791db",
+      "artifact_digest": "sha256:1396e9628bd907dc1b12733463bdb46a41581e57a1633c06c228bad20798f312",
       "path": "claim-types/fleet.sensor/measures.json"
     },
     {
-      "artifact_digest": "sha256:467c9380ee1aa4cf68697cd3cf9ae4d32a508c6a154ef03a0df00dde3f37aa05",
+      "artifact_digest": "sha256:6627f437a0161e4627f5b68eeb80bae047cb10fc27a066daaa1d249c5a01bbd7",
       "path": "claim-types/fleet.sensor/mounted_on.json"
     },
     {
-      "artifact_digest": "sha256:b131b2c633411407bbc1b50a647d9c4fdc4f75e75b73d2aae9e52ab4426462bb",
+      "artifact_digest": "sha256:e9592a1174b7bd273be7b477ddd26f18b8c96251c1f4ce9345f9b0d480b49780",
       "path": "claim-types/fleet.sensor/name.json"
     },
     {
-      "artifact_digest": "sha256:1703a91bc060e414a01885d588357564b45de4af62b5d05c73d1443be1cef9fb",
+      "artifact_digest": "sha256:2c53e883406ad7af09ea222c79d1639acbb7de82889d52d4385ae701509df594",
       "path": "claim-types/fleet.sensor/site.json"
     },
     {
-      "artifact_digest": "sha256:ecf75ba42fba62fe4ced21216c7c45466a42dd99f9f3281c79ab01fc844b801f",
+      "artifact_digest": "sha256:f3786cd6c3ff307eae57449d18dc9e011c41f269c283a0745ee613b00530f66e",
       "path": "claim-types/fleet.sensor/status.json"
     },
     {
-      "artifact_digest": "sha256:d520b03896875f9a79e58b364127287b557fbd2b4412bb610a5e3b9dec30d534",
+      "artifact_digest": "sha256:2136e7728c1bef172d8176ad0314569148bdbc25b1f2cc6eb54cdc8aa4169ca9",
       "path": "claim-types/fleet.site/name.json"
     },
     {
-      "artifact_digest": "sha256:b97a1afe696646f4b301a0413a6db5c7593b8b0630a406170b60cc1d2aa93e46",
+      "artifact_digest": "sha256:d903c99b365a5d0351ab14599c6d0588ef0804d6a52c0c8d9269934af540bd00",
       "path": "claim-types/fleet.site/region.json"
     },
     {
-      "artifact_digest": "sha256:e2f670b5071e47a8ae6ffb0163782ec2a57985a7d10389d545fefcfc17864a0f",
+      "artifact_digest": "sha256:9e7a904b4b82871572ad708a050754bff2e5da3b35fed281640e026d9e9c78e5",
       "path": "claim-types/fleet.site/title.json"
     },
     {
@@ -338,7 +338,7 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "sha256:84712818a67502d8116f046f6c3d554d7e06a38955459d5e9fe2ae37f008c7c7"
+      "sha256": "sha256:49aabe6d78e5b7faa8be9d974c166491576a0661924572cba31f37940275b9c1"
     },
     {
       "path": "automation.json",
@@ -348,7 +348,7 @@
     {
       "path": "examples/camera-hub/README.md",
       "role": "example",
-      "sha256": "sha256:9962b9831c755152310827cd478b7f3938960931b46fdfe010ce20fd342c3548"
+      "sha256": "sha256:aed83432545a55b1d5d580399a3830ad3473fdd8fb75e38105708f02ecbb9644"
     },
     {
       "path": "examples/camera-hub/hub-batch-01.json",
@@ -363,12 +363,12 @@
     {
       "path": "examples/camera-hub/seed_fleet.py",
       "role": "example",
-      "sha256": "sha256:62e98e66ea5286d9cb4f399ea960a04ed3844ee86d152e8006b4408d18f0130a"
+      "sha256": "sha256:a19070f53c3c562616e5bad1c5d74d2ddde9f54431b829e817e8a88acc66433f"
     },
     {
       "path": "examples/camera-opencv/frame_health_provider.py",
       "role": "example",
-      "sha256": "sha256:75d671f77a61e12a0669a32c120839a33a9f09c84d1e199e287435c0acb22905"
+      "sha256": "sha256:1dc365e9efa8b91ca3158707f4e1221979b2d073b7362b2a777a96e96e4b8d0e"
     },
     {
       "path": "recipes/default.json",
@@ -387,26 +387,26 @@
   ],
   "provenance": {
     "coordinate": {
-      "compiler_digest": "sha256:5925eaa1f538489f6de2befc2bc44718d8d317eefa12a192d16af1f94c884dac",
-      "generation_root": "sha256:e480140c7fde4a1155946d103510acad496e08916a91c285a0e661d94e0ef03d",
-      "git_oid": "b4391eb4910cd1e75864bcb80194255d4a77bdb8",
-      "semantic_root": "sha256:a972fc86288f460524dd481ca44cea2670e862486ab86ad44ad1bd6f81e27cec",
+      "compiler_digest": "sha256:e7955078fd63b90738733fbf78795fb08c74ba0ce15187c87c5b5477733eb1c5",
+      "generation_root": "sha256:d9dc601b308558bb895549f868e1d43720ad727262f64779912fc89769149d9b",
+      "git_oid": "591098dd8f9b67d0293b5e395dc5002f35d1f96c",
+      "semantic_root": "sha256:3dadf9fae7915144d0278142cdc985be4ad77d65fde2b990ce870016e4b62f3f",
       "tag": "playbill-accepted-coordinate-v1"
     },
-    "instance_id": "inst_63b3aa6944a7435e",
+    "instance_id": "inst_3744d65ad73c4cc0",
     "principal_id": "owner"
   },
   "providers": [
     {
       "dependencies": [
         {
-          "filename": "cruxible_provider_runtime-0.6.0-py3-none-any.whl",
-          "sha256": "sha256:dcdb2646e6abd7353dc9766be1f58d442f5b81e41237a710af3e4bc3b1bd4d5e"
+          "filename": "cruxible_provider_runtime-0.7.0-py3-none-any.whl",
+          "sha256": "sha256:b0788443e384855439ad89fbac12f31cc3361588724e116f1d3be6c6428ffca8"
         }
       ],
       "lock": {
         "filename": "iot-telemetry-provider-0.1.0.uv.lock",
-        "sha256": "sha256:7937368cba2c5691dc7d3241847e80693732aca498f461c97a802356f78109eb"
+        "sha256": "sha256:cd3f40f2bf339373cb2dc8ff4ee206cfe57202ceeb1e6a8e1b621c80820b0e57"
       },
       "operations": [
         "telemetry.analyze"
@@ -416,7 +416,7 @@
       "version": "0.1.0",
       "wheel": {
         "filename": "iot_telemetry_provider-0.1.0-py3-none-any.whl",
-        "sha256": "sha256:81d759d4b617accea71fe77bd9308f1cda4aeba33e403e26e9f9572e699b0e19"
+        "sha256": "sha256:eadfdd9fe2e1bd089f55070acfb5314b8f8c5ab048d8963ca012721b1b98d3ee"
       }
     }
   ],
@@ -521,5 +521,5 @@
     }
   ],
   "tag": "playbill-kit-manifest-v1",
-  "version": "2.1.0"
+  "version": "2.2.0"
 }

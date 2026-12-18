@@ -35,7 +35,7 @@ characters (cut at a version, ending ``, ...``): the OSV Line's claims template
 writes it into each ``affected_by`` Claim's reason, so ``cruxible get <claim>``
 shows where to upgrade without decoding the match document.
 
-``osv.match`` is a ``@derive`` function (cruxible-provider-runtime 0.6): pure,
+``osv.match`` is a ``@derive`` function (cruxible-provider-runtime 0.7): pure,
 no endpoint, its responses read as digest-checked ``CaptureView``s and its
 document's wire written by ``derived_capture``, observed at the latest
 response's time (never the clock). ``osv.query`` stays a class: it fetches.

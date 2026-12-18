@@ -37,7 +37,7 @@ Line's own enablement, so a Line nobody enabled stops the run. Each Line fetches
 its own source; the one landing Trigger is the unkeyed Line's, which fetches
 nothing. Nothing here is installed by ``kit add``.
 
-Built for Cruxible 0.6: every Mandate is valid for ``expires: 90d`` from the moment
+Built for Cruxible 0.8.1: every Mandate is valid for ``expires: 90d`` from the moment
 the change set is submitted (no ``valid_from``, no dates to edit), and the KEV and
 EPSS Lines and the SBOM import each take ONE ``scope: observations`` settle grant,
 which core lowers to the exact per-ClaimType scope their Procedures write (the
@@ -53,7 +53,7 @@ for one scanner's SARIF file, its Mandates (``expires: 90d``) and the attention
 Line with its landing Trigger. It lives under ``examples/`` so it travels in the
 kit bundle (``kit pull``) with ``examples/sarif/semgrep-demo.sarif``.
 
-**Recipes (Cruxible 0.6, ``kit adopt``).** The same members, split so an adopter
+**Recipes (Cruxible 0.8.1, ``kit adopt``).** The same members, split so an adopter
 names values instead of editing JSON. Each is a change set under ``recipes/`` with
 ``{{param}}`` placeholders, declared in ``source/recipes.json`` (written here too):
 

@@ -1,5 +1,8 @@
 # IoT fleet kit
 
+Version 2.2.0 for Cruxible 0.8.1. Before registry publication, substitute the
+local kit directory for `iot-fleet:2.2.0` in the commands below.
+
 ## What it is
 
 A governed vocabulary and deterministic telemetry automation kit for industrial
@@ -63,14 +66,21 @@ attached to `asset.condition`, `baseline.status`, `anomaly.disposition`, and
 ## Install and adopt
 
 ```sh
-cruxible kit add iot-fleet --commit
+cruxible kit add iot-fleet:2.2.0 --commit --yes
+cruxible stub --out .cruxible/schema.py
 cruxible kit adopt iot-fleet --yes
 cruxible kit adopt iot-fleet:telemetry --param name=hub --param relative_path=telemetry/hub.json --yes
 cruxible line enable fleet.sensor-health.hub fleet.anomaly-ingest.hub --runbook fleet.check
 cruxible runbook run fleet.check
 ```
 
-See `examples/camera-hub/README.md` for a full 60-second walkthrough (1 central
+The [seed script](examples/camera-hub/seed_fleet.py) imports the generated
+models, writes a fleet with `cx.tx` and `tx.put`, then uses `tx.update` with
+`based_on` to pin a sign-off to a reading and an approved baseline. The bundled
+provider uses runtime 0.7.0. On upgrade, review the provider changes, re-enable
+the affected Lines and review any settlement grants reduced to propose.
+
+See [the camera hub example](examples/camera-hub/README.md) for a full 60-second walkthrough (1 central
 hub, 3 cameras, a transient spike absorbed by the EWMA gain filter, and a
 sustained thermal fault plus flatlined sensor that wake `cruxible next`).
 

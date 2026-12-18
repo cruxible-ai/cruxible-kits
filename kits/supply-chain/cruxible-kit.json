@@ -5,147 +5,147 @@
       "path": "capture-contracts/playbill.coordinator-self-source-v1.json"
     },
     {
-      "artifact_digest": "sha256:362b4b1e2247e004a970027ed76c5595fb97e5116e0ff2beaf2b3efd535d0d3a",
+      "artifact_digest": "sha256:0b015f3363f0aa4619a6c03899f4032d8cad2037eb908990ae2378cb3e0a0d17",
       "path": "claim-types/supply.certificate/facility.json"
     },
     {
-      "artifact_digest": "sha256:0c1a458baa880742639376a73872a843a34a88e8eba34c91171ef85b7e8eb8e3",
+      "artifact_digest": "sha256:7efc9e874391f557b0b74f0c9964e6de44bb1389bb13dbde342836bf05a9a02b",
       "path": "claim-types/supply.certificate/issued_at.json"
     },
     {
-      "artifact_digest": "sha256:24d1403e6c9d40d7ad3fe732d3162235c189bc985887cc52aeb41343853c9ad3",
+      "artifact_digest": "sha256:fe25ecefa01e0ef87b8efadc732dd36e12aaa79e3ae873d5960f0d2d2ac01dc2",
       "path": "claim-types/supply.certificate/standard.json"
     },
     {
-      "artifact_digest": "sha256:04c0e400e705dd0929c1fb94996ff2e3ca4b0e8043083e379dc453a606bcf049",
+      "artifact_digest": "sha256:392940e859907571e039c011cfe45cd554e573d989c2f4e51b45b6d734fcb202",
       "path": "claim-types/supply.certificate/supplier.json"
     },
     {
-      "artifact_digest": "sha256:dc6a24787bb2e20724ae1f1b944edcc7deb5f8ff7770cbe7458071f0d5341cb5",
+      "artifact_digest": "sha256:f02347611cd3edc44486b38acf9f2a160ffbaa8bb1e908d31eb2e45b9c9fa39f",
       "path": "claim-types/supply.certificate/valid_until.json"
     },
     {
-      "artifact_digest": "sha256:d22617b3eb904306c35c825f8d283688fe2d3c11c47c7a5b790f30d75221347d",
+      "artifact_digest": "sha256:f4d974345d2cdda243e7da821b55f0a5f7658c1748e145707674d09d038ca27f",
       "path": "claim-types/supply.certificate/verdict.json"
     },
     {
-      "artifact_digest": "sha256:69f66f97b734abbe92d88dd994df95e7caef94588e34606b5a1e06de5db9a14c",
+      "artifact_digest": "sha256:9139e66286061e3e6daccc98c7e984471a608737734a080a172fa5a709dda81c",
       "path": "claim-types/supply.component/category.json"
     },
     {
-      "artifact_digest": "sha256:71fa2e5b8b2ff3996afa69c36a32b0859a2ded2eb87eda7f8afc7eaf050b2419",
+      "artifact_digest": "sha256:37278ac4a757f14310c7263bf26406650e5a4bdfa150aac4ca213b22e696fed6",
       "path": "claim-types/supply.component/criticality.json"
     },
     {
-      "artifact_digest": "sha256:912f298b415a26531f6f714f726d302fe3034dec6eeef86c50e25a70d33ecc97",
+      "artifact_digest": "sha256:da7b1b38997a7815b46ca61c5450397f531b7b1ba491ed50e4b2861ab3def53b",
       "path": "claim-types/supply.component/facility.json"
     },
     {
-      "artifact_digest": "sha256:ec8d2e2642fffda44e035311b0df62669cdf4f55fd5fc683ce528c67c4d10c6c",
+      "artifact_digest": "sha256:f2e89028c20fdfa71c157b23fce061a6304b56ffc4ae2f483c3a5ec2ed080734",
       "path": "claim-types/supply.component/name.json"
     },
     {
-      "artifact_digest": "sha256:0c17674e8c53beda15bd9a5330141a62bbda31589fa4ab46dcf4b3bdec89114b",
+      "artifact_digest": "sha256:236b6c5c814b01e2f1245db6869e370c0e622c9c539709ca01f61db153cd5b66",
       "path": "claim-types/supply.component/review_status.json"
     },
     {
-      "artifact_digest": "sha256:e46bbaeaa8dcb46f9d61b7d8193874e072c903009f64c9a2e049dcada9f50c8e",
+      "artifact_digest": "sha256:9eae320cb219b84d73df9c2f86234e89529de52e8bcd0f1460e05b609c540d80",
       "path": "claim-types/supply.component/supplier.json"
     },
     {
-      "artifact_digest": "sha256:82f18cdd418dd53c3a3f7d6715339128bc394129bce13236561ece025e230d35",
+      "artifact_digest": "sha256:cd4d0399681824b20f5518282add1375413854ce3502cc56430aedd696ce0372",
       "path": "claim-types/supply.component/title.json"
     },
     {
-      "artifact_digest": "sha256:1add965c49d106e6c79b1df677e7c2626049124555834a34807198284f411a14",
+      "artifact_digest": "sha256:7ab385f840157f5ce046573560e06c3e7bb5e0c46bbe84fe4272a76d5b8f882b",
       "path": "claim-types/supply.facility/country.json"
     },
     {
-      "artifact_digest": "sha256:bec8f51ccd5509413abea202cdef50a1b2d05f5ba2736bd426d456ebce3fa166",
+      "artifact_digest": "sha256:f1872340d73c388eaee72dbb2b7d3f471903bc60b10afe5f83e73aae647a5326",
       "path": "claim-types/supply.facility/name.json"
     },
     {
-      "artifact_digest": "sha256:72f1044d2a51c03f72e2d6bc17478ac3c5b68a2684fdb57dc92a65e71d7f3d6c",
+      "artifact_digest": "sha256:b4732d5bdecd579d8e466f867aa7bbd9933cce089731048fa06a098052a4f7f5",
       "path": "claim-types/supply.facility/role.json"
     },
     {
-      "artifact_digest": "sha256:f20a4462048a6ca4fbc8b0926d66dac6d5bcaa3ee05c3a9a226176c960c1ad25",
+      "artifact_digest": "sha256:91da697d043b0a2457f7821989b98f9885c9aa7757cc891294366495295d5b92",
       "path": "claim-types/supply.facility/status.json"
     },
     {
-      "artifact_digest": "sha256:6bc6eddb49bda561f0541e123e8eac09bc3734a9d29f37c6a2518eba88de38d3",
+      "artifact_digest": "sha256:966df3179a2612b97b2c56a86c72fe123c38c7f3e99d43359bc6ceca95910708",
       "path": "claim-types/supply.facility/supplier.json"
     },
     {
-      "artifact_digest": "sha256:3c09cf051e86b70f9322af9ea57ab48215206b0be2eea40409167c941b1d2cdb",
+      "artifact_digest": "sha256:0a973d256741645798859f4e56db612e543ab95fe915a30f02812f90fd06abc8",
       "path": "claim-types/supply.facility/title.json"
     },
     {
-      "artifact_digest": "sha256:b49b93c9d76bae1bd964493c01f45451fefd18aca03b3945989d58bc58936e29",
+      "artifact_digest": "sha256:678406b4973da9f92800d161bc0f0172d6b98fc1d0c76df5735d07e3e46f5314",
       "path": "claim-types/supply.incident/affects.json"
     },
     {
-      "artifact_digest": "sha256:49de614922f994193d43f7fb5d1e457984ed41c0fa8d46d7e4565fefda2dedac",
+      "artifact_digest": "sha256:5a8b80f8b3d921a597f30b6a79200d59ff9d0c7736f27d9d3cd02f4ad209b2d7",
       "path": "claim-types/supply.incident/category.json"
     },
     {
-      "artifact_digest": "sha256:bec7858c5d2617a15cb46ed9612ae80ccd95daf21824ae7ffa3359125e9a1d05",
+      "artifact_digest": "sha256:74c85a2e590a8aa14f9eef6c364fffc06d4b55d94cedfe243b7496a928353b3b",
       "path": "claim-types/supply.incident/disposition.json"
     },
     {
-      "artifact_digest": "sha256:5f870f0bd3ff932b3bf5d9effeca081c7279c0b3598dce69eec45015165bf7ff",
+      "artifact_digest": "sha256:d10bc333eded911251c547ba1017635727fecc8ebbb3bd0cb2719e1318edabba",
       "path": "claim-types/supply.incident/name.json"
     },
     {
-      "artifact_digest": "sha256:d96384154a344c09647329f69a5d135ab8707a1c1373dfd332b3effa7cb70be3",
+      "artifact_digest": "sha256:b487a8c2e2658cce1ec258d4b74cf95846f6e9e9fb18f8dbb8153ba0c55a61c8",
       "path": "claim-types/supply.incident/severity.json"
     },
     {
-      "artifact_digest": "sha256:9eb35dab5bacd8872e95a689856e6d891391655b2f328f4f3065ff91358c4175",
+      "artifact_digest": "sha256:0031eda8df9ed9112e934eac8e220937378df58f163c6729757bb9a254d39368",
       "path": "claim-types/supply.product/lifecycle.json"
     },
     {
-      "artifact_digest": "sha256:2b78c9345e4a68492cba32e607480dda669f8ccbf4505b09712cd76dbfa0cc34",
+      "artifact_digest": "sha256:644895b82e21b91df0eb510d07c949730aa7ac6d76b6e6a4cb4cbb5fb4e80333",
       "path": "claim-types/supply.product/name.json"
     },
     {
-      "artifact_digest": "sha256:96ba4692655a8b02ec2c56ed7b0cd1e0df70b2c53d91c67e331c7242dae4f5e2",
+      "artifact_digest": "sha256:b6369c82f68804345367aa625e78b990e22eea1d9f72bb64721547f9a35b4bdc",
       "path": "claim-types/supply.product/title.json"
     },
     {
-      "artifact_digest": "sha256:c08482d7415226ff54d5f2fb9060d9fec6893806ac5632333c39a7f8a0057fd6",
+      "artifact_digest": "sha256:e0ff36eada10e3557700ab84ef37232c887139f3e2c564bcc3a355fea8b1f99e",
       "path": "claim-types/supply.supplier/country.json"
     },
     {
-      "artifact_digest": "sha256:72e25371ed40bb82853f488925535c2f7b6c9c6c3ab89f5dc61699c9066ca132",
+      "artifact_digest": "sha256:37334959d8ea43e0de7d8a490cc72d16bc93fa12dfd99d13e93d849ee9c8216f",
       "path": "claim-types/supply.supplier/name.json"
     },
     {
-      "artifact_digest": "sha256:d91b5b3e6f422e2ac24778af1d7d8dba049e4c88c3eddc8b970d28c1af5d3de5",
+      "artifact_digest": "sha256:2f51baa1810f3b00bf53e3dca72526e0afaabaa0451755d9079565c9f4981b2e",
       "path": "claim-types/supply.supplier/risk_tier.json"
     },
     {
-      "artifact_digest": "sha256:b372aee309a2fc55cbc3254ad600d67bc4f49cff131593b45c478543965395ea",
+      "artifact_digest": "sha256:9324d3f67b9f490e1a5f519ddf58d91c15c04f5ddf1dec89136d7a5c0dcd3c09",
       "path": "claim-types/supply.supplier/status.json"
     },
     {
-      "artifact_digest": "sha256:a194dce8aeadc3f187eef7ffb8647d765e6d1135b4429a75570504b9840e5cf4",
+      "artifact_digest": "sha256:000c4efd84e0d98185af134f5dca4b8ecb1e5eae05a5180c1cd881f642bf4448",
       "path": "claim-types/supply.supplier/title.json"
     },
     {
-      "artifact_digest": "sha256:6900c4cbf001a6ee25c4baa6530b7fe88489d3b487c0b60082716067c51343fc",
+      "artifact_digest": "sha256:da14bc978a0e8181c9207853960c2e852ce467807c57d906822db5692fec8f04",
       "path": "claim-types/supply.usage/component.json"
     },
     {
-      "artifact_digest": "sha256:281faa3c5c0e39118f01802c38c2d00ca5b31e2fb8c510e280583a73d25f8112",
+      "artifact_digest": "sha256:d109507df51280c9a082efc291598f052929a3cef63730094550eee02ebda33f",
       "path": "claim-types/supply.usage/product.json"
     },
     {
-      "artifact_digest": "sha256:047df67faf09d5a0dc25ddc957598b3bb291f7c1022be663ec3bb949b7fb84e2",
+      "artifact_digest": "sha256:385b8902a472ca2daade7a23e9ede8d952749882f058df62f015a976bd3822d5",
       "path": "claim-types/supply.usage/quantity.json"
     },
     {
-      "artifact_digest": "sha256:d2015aa9fba66d92e6a43b57f717b05135c9d42342ce7b290b8bc4e22f634af7",
+      "artifact_digest": "sha256:6a1d0d08f4edcfeef032959b48c118a55a3fd3f8cf4737a9fec982038285a582",
       "path": "claim-types/supply.usage/sourcing.json"
     },
     {
@@ -205,7 +205,7 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "sha256:e06e3cea680001e80c8b9522dd3241512b1aabf5c6997f77291e7588e66f0868"
+      "sha256": "sha256:713d6f94be49a3875c5095ec1df64403a9784d4392cf7ef94bc84037b434afe2"
     }
   ],
   "kit_id": "supply-chain",
@@ -214,15 +214,15 @@
   ],
   "provenance": {
     "coordinate": {
-      "compiler_digest": "sha256:5925eaa1f538489f6de2befc2bc44718d8d317eefa12a192d16af1f94c884dac",
-      "generation_root": "sha256:42c8aef56cbd85d0ada63cc29017522d7d187ec80e3be91d8f3e8dd4fd30ed0d",
-      "git_oid": "2ad1dd295e5199294aee82b4d9cf5eb7fecc6f55",
-      "semantic_root": "sha256:071d11dd638f100a5c852a6be1d1007a6250589ace7389c8407b48c9d6bdd096",
+      "compiler_digest": "sha256:e7955078fd63b90738733fbf78795fb08c74ba0ce15187c87c5b5477733eb1c5",
+      "generation_root": "sha256:729db6954621e1f94b719971b916152fe861af402f35da5f864d735d8eac0d1e",
+      "git_oid": "4c56db7632fdb5d88d91ca0b5586e021494bc874",
+      "semantic_root": "sha256:b14cdcdba0dfe18a2d38758f2acd2cfd1e2b025e7680fdd8102429de455e22bb",
       "tag": "playbill-accepted-coordinate-v1"
     },
-    "instance_id": "inst_4a6d11d22d3449ab",
+    "instance_id": "inst_7edd7fb90447471f",
     "principal_id": "owner"
   },
   "tag": "playbill-kit-manifest-v1",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

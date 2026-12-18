@@ -1,10 +1,10 @@
-"""Build the security kit (dependency + audit loops) for Cruxible 0.6 through the public CLI.
+"""Build the security kit (dependency + audit loops) for Cruxible 0.8.1 through the public CLI.
 
     python source/build_release.py NEW_SCRATCH --providers-checkout PROVIDERS \
         [--published-wheels DIR]
 
 The kit's own providers (OSV, SARIF) build offline from their sources and frozen
-locks and are bundled in the kit with the provider runtime 0.6.0 wheel. The
+locks and are bundled in the kit with the provider runtime 0.7.0 wheel. The
 general-purpose web provider is a published dependency: the kit names its
 published build (delivery ``index``) and carries none of its files, and ``kit
 add`` installs it by name from the consumer's provider index. Both wheels are
@@ -40,60 +40,43 @@ import argparse
 import hashlib
 import importlib.util
 import json
-import os
 import shutil
 import subprocess
 import sys
-import time
 import tomllib
-import urllib.request
 import zipfile
-from pathlib import Path, PurePosixPath
-from typing import Any
+from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
 KIT = SOURCE.parent
 PROVIDERS = SOURCE / "providers"
-RELEASE = "1.4.0"  # Unpublished kit version; targets Cruxible 0.6.
-#: The reviewed cruxible-providers commit the runtime wheel is built from
-#: (cruxible-provider-runtime 0.6.0: ``@derive``, ``CaptureView``, ``derived_capture``).
-PROVIDERS_COMMIT = "ca12589afe1f3c53cee2bd72d3765467948f3120"
-#: The commit web 0.7.0 was published from; the vendored web source
-#: (``providers/cruxible-provider-web``) is its copy. Web keeps its own lock (its
-#: runtime 0.5.0 environment), so the published 0.7.0 build serves a 0.6 instance.
-WEB_COMMIT = "b3fa37a669e60033a1591c4c886b6db6ad44ff21"
+sys.path.insert(0, str(KIT.parents[1] / "scripts"))
+from build_kit import Session, adoption_args  # noqa: E402
+from provider_build import (  # noqa: E402
+    PROVIDERS_COMMIT,
+    RUNTIME,
+    RUNTIME_RELEASE,
+    committed_tree,
+    published_wheel,
+    stage_runtime,
+)
+
+RELEASE = "1.5.0"
+WEB_COMMIT = PROVIDERS_COMMIT
 PACKAGES = ("security-osv-provider", "cruxible-provider-web", "security-sarif-provider")
-RUNTIME = "cruxible-provider-runtime"
-#: The published wheels the release names: version and the sha256 PyPI serves. The
-#: kit's own providers bundle the runtime wheel; the web provider is a published
-#: dependency the kit names by these bytes (never a local rebuild, whose bytes differ).
-#: Runtime 0.6.0 is not on PyPI yet: its sha256 is that of the reproducible build of
-#: ``PROVIDERS_COMMIT``'s runtime source (``SOURCE_DATE_EPOCH`` below, hatchling
-#: 1.33.0), passed in with ``--published-wheels``. Once PyPI serves 0.6.0, record the
-#: sha256 it publishes here and rebuild.
 PUBLISHED = {
-    RUNTIME: ("0.6.0", "dcdb2646e6abd7353dc9766be1f58d442f5b81e41237a710af3e4bc3b1bd4d5e"),
+    RUNTIME: RUNTIME_RELEASE,
     "cruxible-provider-web": (
-        "0.7.0",
-        "fa866f39e2b191c8363f0866c2586f92b521d0c17819db8612305c80a50e49f5",
+        "0.7.2",
+        "388de5ee13ae645333c0be102132e2b94a6c08184c3223ec3eaca29c64febfe9",
     ),
 }
-#: The runtime the published web build's own lock pins (its environment is web's
-#: own, so a 0.6 instance runs web 0.7.0 on runtime 0.5.0 beside the kit's 0.6.0
-#: providers): published on PyPI, built from ``WEB_COMMIT``.
-WEB_RUNTIME = ("0.5.0", "356e276998f1daff0dc3479ffd57019ad3146f11692a7639de2d357b852acbc3")
 #: Providers the kit names as published dependencies (``kit build --default-provider``),
 #: each with the sha256 of the lock its published wheel embeds (the vendored
 #: ``uv.lock`` is the same bytes): kit add installs each by name at exactly its
 #: version from the consumer's provider index.
 DEFAULT_PROVIDERS = {
-    "cruxible-provider-web": "bf9ccb3fe9acaa9a4652d885fcc2b649f543958c6dfc1bd2418e8c5674870f83",
-}
-#: Where each published wheel's package files are reviewed: its source tree, at the
-#: commit it was built from.
-PUBLISHED_SOURCES = {
-    RUNTIME: ("packages/cruxible-provider-runtime/src", PROVIDERS_COMMIT),
-    "cruxible-provider-web": ("packages/cruxible-provider-web/src", WEB_COMMIT),
+    "cruxible-provider-web": "a7273b018f08a47fee76bfeb415743f27feced6964bdbf13019f690020235b66",
 }
 #: The operations each bundled provider must install for the kit's Procedures.
 REQUIRED = {
@@ -114,210 +97,12 @@ import install  # noqa: E402
 import template  # noqa: E402
 
 
-class Session:
-    """One isolated CLI workspace, daemon, identity and command log."""
-
-    def __init__(self, root: Path) -> None:
-        self.root = root.resolve()
-        self.root.mkdir(parents=True, exist_ok=False, mode=0o700)
-        self.workspace = self.root / "workspace"
-        self.workspace.mkdir()
-        self.state = self.root / "state"
-        self.socket = self.root / "d.sock"
-        if len(os.fsencode(self.socket)) >= 104:
-            raise ValueError("Choose a shorter scratch path for the Unix socket")
-        home = self.root / "home"
-        home.mkdir()
-        self.env = {
-            k: v for k, v in os.environ.items() if not k.startswith("CRUXIBLE_")
-        }
-        self.env.update(
-            UV_CACHE_DIR=os.environ.get("UV_CACHE_DIR", str(Path.home() / ".cache/uv")),
-            HOME=str(home),
-            XDG_CONFIG_HOME=str(home / ".config"),
-            XDG_CACHE_HOME=str(home / ".cache"),
-            CRUXIBLE_STATE_ROOT=str(self.state),
-            CRUXIBLE_SERVER_SOCKET=str(self.socket),
-            PYTHONDONTWRITEBYTECODE="1",
-            SOURCE_DATE_EPOCH="1794009600",
-            GIT_AUTHOR_NAME="kit-build",
-            GIT_AUTHOR_EMAIL="kit-build@example.invalid",
-            GIT_COMMITTER_NAME="kit-build",
-            GIT_COMMITTER_EMAIL="kit-build@example.invalid",
-        )
-        self.binary = os.environ.get(
-            "CRUXIBLE_BIN", str(Path(sys.executable).with_name("cruxible"))
-        )
-        self.daemon: subprocess.Popen[bytes] | None = None
-
-    def command(self, *args: str, check: bool = True) -> Any:
-        done = subprocess.run(
-            [self.binary, *args],
-            cwd=self.workspace,
-            env=self.env,
-            capture_output=True,
-            text=True,
-            timeout=900,
-        )
-        with (self.root / "commands.jsonl").open("a") as log:
-            log.write(
-                json.dumps(
-                    {
-                        "args": args,
-                        "exit": done.returncode,
-                        "stdout": done.stdout,
-                        "stderr": done.stderr,
-                    }
-                )
-                + "\n"
-            )
-        if check and done.returncode:
-            raise RuntimeError(
-                f"cruxible {' '.join(args)}:\n{done.stdout}{done.stderr}"
-            )
-        try:
-            return json.loads(done.stdout)
-        except json.JSONDecodeError:
-            return done.stdout
-
-    def start(self) -> None:
-        subprocess.run(
-            ["git", "init", "-q", "-b", "main"],
-            cwd=self.workspace,
-            env=self.env,
-            check=True,
-        )
-        config = self.state / "daemon/provider-runtime.json"
-        config.parent.mkdir(parents=True)
-        config.write_text(
-            json.dumps(
-                {
-                    "provider_index_urls": [
-                        "https://pypi.org/simple",
-                        "https://files.pythonhosted.org/",
-                    ]
-                }
-            )
-        )
-        with (self.root / "daemon.log").open("wb") as log:
-            self.daemon = subprocess.Popen(
-                [
-                    self.binary,
-                    "server",
-                    "start",
-                    "--socket",
-                    str(self.socket),
-                    "--state-root",
-                    str(self.state),
-                ],
-                env=self.env,
-                cwd=self.workspace,
-                stdout=log,
-                stderr=subprocess.STDOUT,
-            )
-        for _ in range(120):
-            if self.daemon.poll() is not None:
-                raise RuntimeError(f"Daemon exited: read {self.root / 'daemon.log'}")
-            if self.socket.exists():
-                self.command("server", "status", "--json")
-                return
-            time.sleep(0.25)
-        raise TimeoutError("Scratch daemon did not start")
-
-    def stop(self) -> None:
-        if self.daemon is None or self.daemon.poll() is not None:
-            return
-        try:
-            self.command(
-                "server",
-                "stop",
-                "--state-root",
-                str(self.state),
-                "--timeout",
-                "30",
-                "--json",
-            )
-        finally:
-            try:
-                self.daemon.wait(timeout=35)
-            except subprocess.TimeoutExpired:
-                self.daemon.terminate()
-                self.daemon.wait(timeout=30)
-
-    def initialize(self) -> Any:
-        return self.command(
-            "init",
-            "--principal-id",
-            "owner",
-            "--key-dir",
-            str(self.root / "keys/owner"),
-            "--reviewer-key-dir",
-            str(self.root / "keys/reviewer"),
-            "--workspace",
-            str(self.workspace),
-            "--json",
-        )
-
-    def submit(self, name: str, payload: dict[str, Any]) -> Any:
-        path = self.root / f"{name}.json"
-        path.write_text(json.dumps(payload, indent=1) + "\n")
-        result = self.command("authoring", "submit", str(path), "--json")
-        if result.get("outcome", {}).get("status") != "landed":
-            raise RuntimeError(f"{name} did not land: {result}")
-        return result
-
-
-def committed_tree(checkout: Path, commit: str, path: str) -> dict[str, bytes]:
-    """Every file under ``path`` at ``commit``, by relative path (``git archive``: the
-    checkout's working tree and HEAD are never touched)."""
-
-    import io
-    import tarfile
-
-    archive = subprocess.run(
-        ["git", "-C", str(checkout), "archive", "--format=tar", commit, path],
-        capture_output=True,
-        check=True,
-    ).stdout
-    files: dict[str, bytes] = {}
-    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
-        for member in tar.getmembers():
-            if member.isfile() and "__pycache__" not in member.name.split("/"):
-                handle = tar.extractfile(member)
-                assert handle is not None
-                # A file path keys by its name, as ``_files`` reads one file.
-                name = (
-                    PurePosixPath(member.name).name
-                    if member.name == path
-                    else member.name.removeprefix(path.rstrip("/") + "/")
-                )
-                files[name] = handle.read()
-    return files
-
-
 def check_providers_checkout(checkout: Path) -> None:
-    """Refuse a providers checkout other than the recorded commit, or a vendored web
-    source that is not the copy of the commit web was published from."""
-    head = subprocess.run(
-        ["git", "-C", str(checkout), "rev-parse", "HEAD"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.strip()
-    if head != PROVIDERS_COMMIT:
-        raise RuntimeError(
-            f"{checkout} is at {head}, not the recorded providers commit {PROVIDERS_COMMIT}"
-        )
-    dirty = subprocess.run(
-        ["git", "-C", str(checkout), "status", "--porcelain", "--", "packages"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.strip()
-    if dirty:
-        raise RuntimeError(f"{checkout} has uncommitted package changes:\n{dirty}")
+    """Compare vendored web with the published commit, independent of the checkout HEAD."""
     for name in ("src", "pyproject.toml", "uv.lock"):
-        upstream = committed_tree(checkout, WEB_COMMIT, f"packages/cruxible-provider-web/{name}")
+        upstream = committed_tree(
+            checkout, WEB_COMMIT, f"packages/cruxible-provider-web/{name}"
+        )
         vendored = PROVIDERS / "cruxible-provider-web" / name
         if upstream != _files(vendored):
             raise RuntimeError(
@@ -336,53 +121,6 @@ def _files(root: Path) -> dict[str, bytes]:
         for path in root.rglob("*")
         if path.is_file() and "__pycache__" not in path.parts
     }
-
-
-def published_wheel(
-    package: str,
-    root: Path,
-    given: Path | None,
-    checkout: Path,
-    *,
-    release: tuple[str, str] | None = None,
-    commit: str | None = None,
-) -> Path:
-    """The published wheel of ``package`` at its recorded version, verified, in ``root``.
-
-    Copied from ``given`` when named, otherwise downloaded from PyPI. Refuses unless
-    its sha256 is the recorded one and its package files are the reviewed source at
-    its commit byte for byte. ``release`` and ``commit`` name another (version,
-    sha256) and source commit than ``PUBLISHED`` and ``PUBLISHED_SOURCES`` record.
-    """
-
-    version, sha256 = release or PUBLISHED[package]
-    filename = f"{package.replace('-', '_')}-{version}-py3-none-any.whl"
-    path = root / filename
-    if given is not None:
-        shutil.copyfile(given / filename, path)
-    else:
-        path = root / filename
-        with urllib.request.urlopen(
-            f"https://pypi.org/pypi/{package}/{version}/json", timeout=60
-        ) as response:
-            urls = json.load(response)["urls"]
-        url = next(item["url"] for item in urls if item["filename"] == filename)
-        with urllib.request.urlopen(url, timeout=300) as response:
-            path.write_bytes(response.read())
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest != sha256:
-        raise RuntimeError(f"{path} has sha256 {digest}, not the published {sha256}")
-    with zipfile.ZipFile(path) as wheel:
-        packaged = {
-            name: wheel.read(name)
-            for name in wheel.namelist()
-            if ".dist-info/" not in name and not name.endswith("/")
-        }
-    source, recorded = PUBLISHED_SOURCES[package]
-    commit = commit or recorded
-    if packaged != committed_tree(checkout, commit, source):
-        raise RuntimeError(f"{filename} is not the source at {commit}")
-    return path
 
 
 def embedded_lock(wheel: Path) -> bytes:
@@ -422,18 +160,7 @@ def build_providers(
     check_providers_checkout(checkout)
     check_registrations()
     root.mkdir()
-    published = root / "published"
-    published.mkdir()
-    dependency = published_wheel(RUNTIME, published, given, checkout)
-    web_runtime = published_wheel(
-        RUNTIME, published, given, checkout, release=WEB_RUNTIME, commit=WEB_COMMIT
-    )
-    # The runtime source sits where the locks name it by path, for `uv lock --check`.
-    shutil.copytree(
-        checkout / "packages/cruxible-provider-runtime",
-        root / RUNTIME,
-        ignore=shutil.ignore_patterns("dist", ".venv", "__pycache__"),
-    )
+    dependency = stage_runtime(checkout, root, given)
 
     def build(project: Path) -> Path:
         subprocess.run(
@@ -454,17 +181,6 @@ def build_providers(
     projects = []
     for name in PACKAGES:
         project = root / name
-        if name in DEFAULT_PROVIDERS:
-            # A published dependency's lock names the runtime source it was published
-            # beside (its own commit's), so its lock check reads that copy.
-            project = root / "published-sources" / name
-            beside = project.parent / RUNTIME
-            for relative, content in committed_tree(
-                checkout, WEB_COMMIT, f"packages/{RUNTIME}"
-            ).items():
-                target = beside / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(content)
         shutil.copytree(
             PROVIDERS / name,
             project,
@@ -480,14 +196,18 @@ def build_providers(
             # template binds web operations by provider name); a consumer gets the
             # runtime from its own index. That runtime is the one web's lock pins.
             (project / "dist").mkdir()
-            shutil.copyfile(web_runtime, project / "dist" / web_runtime.name)
-            wheel = published_wheel(name, project / "dist", given, checkout)
+            shutil.copyfile(dependency, project / "dist" / dependency.name)
+            wheel = published_wheel(
+                name, project / "dist", given, checkout, PUBLISHED[name], WEB_COMMIT
+            )
             lock = (project / "uv.lock").read_bytes()
-            version = tomllib.loads((project / "pyproject.toml").read_text())["project"][
-                "version"
-            ]
+            version = tomllib.loads((project / "pyproject.toml").read_text())[
+                "project"
+            ]["version"]
             if version != PUBLISHED[name][0]:
-                raise RuntimeError(f"{name} source is {version}, not {PUBLISHED[name][0]}")
+                raise RuntimeError(
+                    f"{name} source is {version}, not {PUBLISHED[name][0]}"
+                )
             if (
                 embedded_lock(wheel) != lock
                 or hashlib.sha256(lock).hexdigest() != DEFAULT_PROVIDERS[name]
@@ -508,16 +228,15 @@ def build_release(
     held = {item["kit_id"]: item["version"] for item in installed.get("kits", ())}
     for kit_id, version in REQUIRES.items():
         if held.get(kit_id) != version:
-            raise RuntimeError(f"the publisher holds {kit_id} {held.get(kit_id)}, not {version}")
+            raise RuntimeError(
+                f"the publisher holds {kit_id} {held.get(kit_id)}, not {version}"
+            )
     for project in projects:
-        # The runtime wheel beside each package is its path dependency (0.6.0 for the
-        # kit's own providers, the one web's lock pins for web).
         (wheel,) = [
             p
             for p in (project / "dist").glob("*.whl")
             if not p.name.startswith("cruxible_provider_runtime-")
         ]
-        (dependency,) = (project / "dist").glob("cruxible_provider_runtime-*.whl")
         installed = session.command(
             "provider",
             "install",
@@ -530,6 +249,9 @@ def build_release(
             project.name,
             "--commit",
             "--json",
+            # Web's optional browser operation can be blocked. Check the
+            # registration and every operation the kit actually uses below.
+            check=project.name not in DEFAULT_PROVIDERS,
         )
         required = REQUIRED[project.name]
         ready = {
@@ -544,19 +266,11 @@ def build_release(
         {**kit.capture_kinds(), **findings.capture_kinds()}
     )
 
-    def propose_kinds(stage: str, records: dict[str, Any]) -> None:
-        for name, record in records.items():
-            path = session.root / f"{stage}.{name}.json"
-            path.write_text(json.dumps(record, indent=1) + "\n")
-            session.command(
-                "capture-contract", "propose", "--input", str(path), "--commit", "--json"
-            )
-
-    propose_kinds("capture-kind", kinds)
+    session.captures("capture-kind", kinds)
     session.submit("vocabulary", kit.vocabulary())
     session.submit("capabilities", capabilities.change_set())
     session.submit("audit-vocabulary", findings.vocabulary())
-    propose_kinds("capture-layout", layouts)
+    session.captures("capture-layout", layouts)
     session.submit("procedures", kit.procedures())
     session.submit("audit-procedures", findings.procedures())
 
@@ -607,28 +321,20 @@ def build_release(
         str(out),
     ]
     for project in projects:
-        option = "--default-provider" if project.name in DEFAULT_PROVIDERS else "--provider"
+        option = (
+            "--default-provider" if project.name in DEFAULT_PROVIDERS else "--provider"
+        )
         args.extend((option, str(project)))
     # The recipes (kit adopt) and read-only scripts (kit run): kit build renders each
     # recipe with its defaults and examples and refuses unless it authors cleanly.
-    args.extend(builder().adoption_args(KIT, session.workspace))
+    args.extend(adoption_args(KIT, session.workspace))
     session.command(*args, "--json")
     built = json.loads((out / "cruxible-kit.json").read_bytes())
-    requires = {item["kit_id"]: item["min_version"] for item in built.get("requires", ())}
+    requires = {
+        item["kit_id"]: item["min_version"] for item in built.get("requires", ())
+    }
     if requires != REQUIRES:
         raise RuntimeError(f"kit build recorded requires {requires}, not {REQUIRES}")
-
-
-def builder() -> Any:
-    """The repository's ``scripts/build_kit.py`` (recipe and script build options)."""
-
-    spec = importlib.util.spec_from_file_location(
-        "kit_builder", KIT.parents[1] / "scripts/build_kit.py"
-    )
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def refresh_files() -> None:
@@ -674,7 +380,7 @@ def main() -> None:
     shutil.copyfile(out / "cruxible-kit.json", KIT / "cruxible-kit.json")
     refresh_files()
     print(
-        f"Built security:{RELEASE} for Cruxible 0.6 in {KIT}; transcript: {session.root / 'commands.jsonl'}"
+        f"Built security:{RELEASE} for Cruxible 0.8.1 in {KIT}; transcript: {session.root / 'commands.jsonl'}"
     )
 
 

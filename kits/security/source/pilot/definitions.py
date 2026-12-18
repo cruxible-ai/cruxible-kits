@@ -3,7 +3,7 @@
 Every definition the slice installs, as the authoring payloads a fresh instance
 accepts, in order:
 
-1. ``capture-kind.*.json``: the CaptureKinds (``capture-contract propose``),
+1. ``capture-kind.*.json``: the CaptureKinds (``write``),
    KEV's and EPSS's bytes the origin's JSON body, verbatim (D-R25), decoded as
    JSON; their layouts wait (``capture-layout.*.json``, step 3);
 2. ``vocabulary.json``: row Contracts, the ClaimTypes, the two SubjectKinds and
@@ -17,7 +17,7 @@ accepts, in order:
 5. ``automation.json``: the consumer's Lines and Mandates (a kit carries no
    authority; the instance that adopts it authors these; the kit's automation
    template adds the Runbooks and their one daily Trigger, ``template.py``);
-6. ``watch.json``: the vulnerability Subjects (state, not kit); the KEV Line
+6. Optional ``watch.json``: the vulnerability Subjects (state, not kit); the KEV Line
    creates the ``security.catalog/cisa-kev`` Subject on its first run.
 
 Batch 1 (``inventory.py``) adds the SBOM import and redefines the watch list:
@@ -902,7 +902,7 @@ FINDINGS = [
 ]
 
 #: How long every automation Mandate stays valid, counted from the moment the change
-#: set is submitted: core 0.6.0 takes ``expires`` (a span) with no ``valid_from``, so
+#: set is submitted: core 0.8.1 takes ``expires`` (a span) with no ``valid_from``, so
 #: the template carries no dates for an adopter to edit.
 MANDATE_SPAN = "90d"
 
@@ -927,7 +927,7 @@ def observation_grant(
     subject_creation: Sequence[str] = (),
     subjects_expected: bool = False,
 ) -> dict[str, Any]:
-    """The one settle grant of a Line whose writes are all observations (0.6.0,
+    """The one settle grant of a Line whose writes are all observations (0.8.1,
     ``scope: observations``): core lowers it to the exact per-ClaimType scope the
     Line's pinned Procedure writes (creates and revises on extracted and measured
     records, retirements and inverses on complete absence), pinned at each
@@ -1093,6 +1093,9 @@ def write_all(
     import capabilities
     import findings
 
+    vulnerabilities = list(dict.fromkeys([*watch, *(cve for _purl, cve in seeds)]))
+    if not vulnerabilities and (out / "watch.json").exists():
+        raise ValueError("Use a fresh payload directory to avoid installing an old watch.json")
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     # Every kit kind (the capabilities name the SARIF kinds too); the SARIF layouts
@@ -1104,14 +1107,15 @@ def write_all(
             path = out / f"{prefix}.{name}.json"
             path.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
             written.append(path)
-    vulnerabilities = list(dict.fromkeys([*watch, *(cve for _purl, cve in seeds)]))
     payloads = [
         ("vocabulary", vocabulary()),
         ("capabilities", capabilities.change_set()),
         ("procedures", procedures()),
         ("automation", automation(vulnerabilities, now=now, sboms=sboms)),
-        ("watch", watch_subjects(vulnerabilities)),
     ]
+    # An empty watch list creates no Subjects. Core refuses empty change sets.
+    if vulnerabilities:
+        payloads.append(("watch", watch_subjects(vulnerabilities)))
     if seeds:
         payloads.append(("seed", seed_affected_by(seeds, reason="recorded OSV answer")))
     for name, payload in payloads:

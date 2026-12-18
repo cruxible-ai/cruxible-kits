@@ -309,7 +309,7 @@ def _contract_members() -> Iterable[Mapping[str, Any]]:
 def contract_tree() -> Mapping[str, bytes]:
     """Every kit Contract and capability, rendered as an accepted tree holds them.
 
-    The same lowering ``authoring submit`` runs (nested ``name@N`` pinned to the
+    The same lowering ``write`` runs (nested ``name@N`` pinned to the
     digest of the version rendered before it), with no instance: the kit's own
     definitions are the whole closure.
     """
@@ -372,7 +372,7 @@ def provider_shapes() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[
     import definitions
     import findings
     from cruxible_client.contracts.capabilities import capability_digest, parse_capability
-    from cruxible_client.contracts.capture_layouts import (
+    from cruxible_client.contracts.procedures.extract import (
         DeclaredCaptureKind,
         declared_capture_kind_digest,
     )

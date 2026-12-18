@@ -1,6 +1,6 @@
 """The iot-fleet kit's definitions, as authored inputs.
 
-Rebuild the full 2.1.0 release (vocabulary, provider, Procedures, recipes, guidance) with::
+Rebuild the full 2.2.0 release (vocabulary, provider, Procedures, recipes, guidance) with::
 
     python kits/iot-fleet/source/build_release.py /short/new/scratch
 
@@ -24,7 +24,7 @@ from cruxible_client.contracts.claim_type_inputs import (
 )
 
 KIT_ID = "iot-fleet"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 OWNS = ("fleet.",)
 
 SITE = "fleet.site"

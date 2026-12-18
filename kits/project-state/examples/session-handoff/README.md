@@ -1,4 +1,4 @@
-# Session handoff demo (project-state 2.0.0)
+# Session handoff demo (project-state 2.1.0, Cruxible 0.8.1)
 
 This 60-second demo shows what governed project state does across coding-agent
 sessions that plain Markdown notes (`CLAUDE.md`, `TODO.md`, or chat memory)
@@ -24,21 +24,23 @@ cannot:
 mkdir project-state-demo && cd project-state-demo
 git init -q -b main
 cruxible init --principal-id owner
-cruxible kit add project-state --commit
-
-# Download this script (or copy it from a local cruxible-kits checkout)
-curl -fsSLO https://raw.githubusercontent.com/cruxible-ai/cruxible-kits/main/kits/project-state/examples/session-handoff/demo_handoff.py
+# Use a local checkout, or fetch the published release with
+# cruxible kit pull project-state:2.1.0 --out ./project-state
+KIT=/path/to/cruxible-kits/kits/project-state
+cruxible kit add "$KIT" --commit --yes
+cruxible stub --out .cruxible/schema.py
+EXAMPLE="$KIT/examples/session-handoff"
 
 # 1. Session 1: seed decision + 2 roadmap items (one pinned based_on the decision)
-cruxible python demo_handoff.py --seed
+cruxible python "$EXAMPLE"/demo_handoff.py --seed
 cruxible query dev.roadmap_item --select slug,implementation_state,task_title
 cruxible next
 
 # 2. Edit the cited line in ARCHITECTURE.md -> citation_drifted wakes up
-cruxible python demo_handoff.py --edit-doc
+cruxible python "$EXAMPLE"/demo_handoff.py --edit-doc
 cruxible next
 
 # 3. Session 2: supersede the decision -> ONLY connection-pool-tuning wakes up
-cruxible python demo_handoff.py --supersede
+cruxible python "$EXAMPLE"/demo_handoff.py --supersede
 cruxible next
 ```

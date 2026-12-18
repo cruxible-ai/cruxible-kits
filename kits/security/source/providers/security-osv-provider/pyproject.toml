@@ -1,6 +1,6 @@
 # The security kit's dependency plane (D-R37 template form). One distribution,
 # one lock, one identity unit; three operations:
-# The two derives are @derive functions (cruxible-provider-runtime 0.6).
+# The two derives are @derive functions (cruxible-provider-runtime 0.7).
 #   sbom.components (derive, pure): one SBOM Capture -> one derived JSON
 #                   document (the inventory key and its components, K-B1-G1);
 #   osv.query       (fetch, external_read): OSV's raw responses, one Capture each;
@@ -15,7 +15,7 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{ name = "The Cruxible maintainers" }]
 dependencies = [
-  "cruxible-provider-runtime>=0.6.0",
+  "cruxible-provider-runtime>=0.7.0",
   "httpx>=0.27",
 ]
 

@@ -24,8 +24,8 @@ Queries, provider and guidance, never their Lines.
 | `install.py` | Installs everything into an instance through the served CLI |
 | `dependency_replay.py` | Gate support: runs the real provider code in-process on recorded OSV exchanges |
 | `test_pilot_gate.py`, `test_inventory_gate.py`, `test_dependency_gate.py`, `test_findings_gate.py`, `test_audit_gate.py`, `test_facts_gate.py`, `test_start_gate.py` | The gate, run on recorded real bytes |
-| `test_cli_gate.py` | The committed kit on a real Cruxible 0.6 daemon through the public CLI (`CRUXIBLE_KIT_E2E=1`; provider installs fetch from PyPI): `init --require-independent-approval`, `kit add`, the template verbatim, `line enable --runbook`, a judgment pinned to `it.asset/<slug>#exposure` resurfacing, the package upgrade, and a pure `@derive` build installed with `provider install --move` |
-| `../providers/security-osv-provider` | The protocol-2 provider: `sbom.components` (derive), `osv.query` (fetch), `osv.match` (derive; both derives are `@derive` functions on cruxible-provider-runtime 0.6, so a rebuilt build is a pure `provider install --move`), serving the kit's capabilities of the same names under `security.`, with its recorded OSV exchanges |
+| `test_cli_gate.py` | The committed kit on a real Cruxible 0.8.1 daemon through the public CLI (`CRUXIBLE_KIT_E2E=1`; provider installs fetch from PyPI): `init --require-independent-approval`, `kit add`, the template members via `write`, `line enable --runbook`, a judgment pinned to `it.asset/<slug>#exposure` resurfacing, the package upgrade, and a pure `@derive` build installed with `provider install --move` |
+| `../providers/security-osv-provider` | The protocol-2 provider: `sbom.components` (derive), `osv.query` (fetch), `osv.match` (derive; both derives are `@derive` functions on cruxible-provider-runtime 0.7.0, so a rebuilt build is a pure `provider install --move`), serving the kit's capabilities of the same names under `security.`, with its recorded OSV exchanges |
 | `../providers/security-sarif-provider` | The code-findings derive `sarif.findings` (pure, a `@derive` function), serving `security.sarif.findings`, and its SARIF test data |
 | `../providers/build_registrations.py` | Writes both kit providers' `registration.json` (schema 3) from the kit's definitions |
 | `../guidance/dependency.md` | Judging a dependency exposure: the review guidance the two justifications and the app-level verdict point to |
@@ -558,7 +558,6 @@ notes document a Claim cites.
   nothing and is complete (`test_epss_with_nothing_watched_asks_nothing_and_writes_nothing`;
   `security.start` on an inventory nothing affects:
   `test_start_on_an_inventory_nothing_affects_completes_and_asks_epss_nothing`).
-- **The provider runtime.** `cruxible-provider-runtime` 0.6.0 is not on PyPI
-  yet: each kit provider's committed `uv.lock` names it by path, and the release
-  bundles its wheel, built reproducibly from the recorded providers commit, as a
-  transferred dependency.
+- **The provider runtime.** The kit bundles the published
+  `cruxible-provider-runtime` 0.7.0 wheel for its OSV and SARIF providers.
+  The index-delivered web 0.7.2 provider pins the same runtime.

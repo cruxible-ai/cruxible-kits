@@ -225,8 +225,8 @@ def capture_kinds() -> dict[str, dict[str, Any]]:
 
     A derived kind takes the ``http_response`` shape: a provider derive returns
     its document as external Capture wire under the Line's logical source.
-    Cruxible 0.6 also commits a pure operation's output into a ``procedure_output``
-    kind (CAS-only), but the kit keeps these kinds as they were, so a 0.6 build of
+    Cruxible 0.8.1 also commits a pure operation's output into a ``procedure_output``
+    kind (CAS-only), but the kit keeps these kinds as they were, so a 0.8.1 build of
     the derives writes byte-identical documents under the same CaptureKinds and
     absence keeps binding to each Line's logical source. Both derived kinds declare
     their layout, the shape the capability promises and every operation serving it
@@ -769,7 +769,7 @@ def procedure_members() -> list[dict[str, Any]]:
 # -- 4. Automation ----------------------------------------------------------------------
 
 #: The Subjects the import creates by key: the occurrence and, as its nested key
-#: ends, the inventory and the component (core 0.6.0 counts nested ``create:
+#: ends, the inventory and the component (core 0.8.1 counts nested ``create:
 #: if_absent`` ends under a creating spec, so an observation grant may name them).
 SBOM_CREATES = (COMPONENT, INVENTORY, OCCURRENCE)
 

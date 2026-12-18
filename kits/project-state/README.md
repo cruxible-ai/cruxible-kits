@@ -1,5 +1,8 @@
 # Project state kit
 
+Version 2.1.0 for Cruxible 0.8.1. Before registry publication, substitute the
+local kit directory for `project-state:2.1.0` in the commands below.
+
 ## What it is
 
 The vocabulary a software project keeps its working state in: roadmap items
@@ -44,21 +47,19 @@ either. Text fields hold at most 256 characters.
 A ruling (`dev.decision.ruling`), a law's text (`dev.law.text`) and program
 prose (`dev.program.prose`) are short summaries; the prose itself lives in a
 Document section the Claim cites. Author through the typed Python SDK
-(`cruxible python`, typed against `.cruxible/world.pyi`):
+(`cruxible python`, typed against `.cruxible/schema.py`):
 
 ```python
-from cruxible_client import Cruxible, SectionEvidence
+from cruxible_client import Cruxible, cite
+from schema import Decision
 
 with Cruxible.connect() as cx:
-    w = cx.world()
-    w.dev.decision.define(slug="primary-database").set(
-        standing="ratified",
-        ruling="PostgreSQL 16 (concurrent multi-worker writes, JSONB)",
-        evidence=SectionEvidence(
-            file="ARCHITECTURE.md",
-            section=("Architecture", "Database"),
-        ),
-    ).write(because="Initial ADR import")
+    with cx.tx(because="Initial ADR import") as tx:
+        tx.put(
+            Decision(slug="primary-database", standing="ratified",
+                     ruling="PostgreSQL 16 supports concurrent writes and JSONB."),
+            cite=cite("ARCHITECTURE.md", section=("Architecture", "Database")),
+        )
 ```
 
 From the CLI, `cruxible set` takes `--evidence-file PATH#TEXT` (quoting a
@@ -68,13 +69,12 @@ Markdown section by its heading path.
 ## Install
 
 ```sh
-cruxible kit add project-state            # preview; writes nothing
-cruxible kit add project-state --commit   # pull project-state:2.0.0 from GHCR and install
+cruxible kit add project-state:2.1.0 --dry-run
+cruxible kit add project-state:2.1.0 --commit --at OID
+cruxible stub --out .cruxible/schema.py
 ```
 
-`cruxible kit add project-state` resolves the highest published semver release
-in `ghcr.io/cruxible-ai/kits` (currently `project-state:2.0.0`) and pins it by
-digest. Because the kit carries no providers, the install is a single proposal.
+Use the OID from the preview. Because the kit carries no providers, the install is a single proposal.
 With one owner and self-approval (`cruxible init --principal-id owner`),
 `--commit` installs it immediately; under independent approval
 (`cruxible init --principal-id owner --require-independent-approval`), it waits
@@ -94,6 +94,12 @@ PROPOSAL_ID --yes`.
   reconcile completed work in one coherent checkpoint.
 
 ## Upgrading
+
+Version 2.1.0 exports the definitions with the active Core 0.8.1 Claim roles.
+Use the OID from the preview and include `--keep-local-edits` on both
+commands to retain local changes.
+
+### Earlier releases
 
 2.0.0 carries 1.0.0's definitions in the formats Cruxible 0.5 reads (ClaimType
 `cruxible-claim-type-v11`, SubjectKind `cruxible-subject-kind-v2`,

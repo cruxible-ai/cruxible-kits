@@ -1,6 +1,6 @@
 # The security kit's code-findings derive (kit batch 2, D-R37 template form). One
 # distribution, one lock, one identity unit; one operation:
-#   sarif.findings (a @derive function, pure; runtime 0.6): this run's SARIF Capture(s) + the held findings
+#   sarif.findings (a @derive function, pure; runtime 0.7): this run's SARIF Capture(s) + the held findings
 #                  -> one derived JSON document (findings by key, coverage header,
 #                  attention records for regressions and location gaps).
 # The SARIF file itself is read by core's builtin workspace.file; this package
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{ name = "The Cruxible maintainers" }]
 dependencies = [
-  "cruxible-provider-runtime>=0.6.0",
+  "cruxible-provider-runtime>=0.7.0",
 ]
 
 [project.entry-points."cruxible.providers"]

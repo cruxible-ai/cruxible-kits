@@ -1,11 +1,11 @@
-"""The committed kit on a real Cruxible 0.6 daemon, through the public CLI only.
+"""The committed kit on a real Cruxible 0.8.1 daemon, through the public CLI only.
 
 One instance, set up as the README says, carries the whole supported path:
 
 1. ``cruxible init --require-independent-approval`` (no reviewer key directory),
    ``kit add`` of the committed directory (one proposal, the three provider
    installs and the definitions together, approved by the reviewer), the committed ``automation.json``
-   submitted verbatim (``expires: 90d``, ``scope: observations``) and approved,
+   written as definitions (``expires: 90d``, ``scope: observations``) and approved,
    and ``cruxible line enable security.osv-unkeyed --runbook security.start``
    enabling all seven Lines in one command;
 2. the SBOM import settles; an IT asset and the inventory's link are written; an
@@ -36,6 +36,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -163,25 +164,26 @@ def test_the_committed_kit_runs_the_supported_path_on_a_real_daemon(instance: In
         OSV_PROVIDER,
         "security-sarif-provider",
     }
-    # Cruxible 0.6: one atomic proposal installs the three providers and the
+    # Cruxible 0.8.1: one atomic proposal installs the three providers and the
     # definitions together, so one approval activates it and no resume waits.
     (proposal,) = {provider["proposal_id"] for provider in committed["providers"]}
     assert committed["proposal_id"] == proposal
     instance.approve(proposal)
     assert not instance.run("kit", "status", "--offline", "--json").get("resumes")
     kits = instance.run("kit", "status", "--offline", "--json")["kits"]
-    assert {k["kit_id"]: k["version"] for k in kits} == {"base": "1.0.0", "security": "1.4.0"}
+    assert {k["kit_id"]: k["version"] for k in kits} == {"base": "1.0.0", "security": "1.5.0"}
 
-    template = instance.root / "automation.json"
-    shutil.copyfile(KIT / "automation.json", template)
-    submitted = instance.run("authoring", "submit", str(template), "--no-accept", "--json")
-    assert submitted["outcome"]["status"] == "proposed", submitted["outcome"]
-    instance.approve(submitted["outcome"]["proposal_id"])
+    from build_kit import definition_write
+
+    template = definition_write(json.loads((KIT / "automation.json").read_bytes()))
+    before = datetime.now(UTC).date()
+    submitted = instance.write("automation", dict(template, accept="never"))
+    assert submitted["status"] == "awaiting_approval"
     # expires: 90d with no valid_from: the window opened at submission.
     for name in ("security.kev-triage-settle", "security.epss-triage-settle", f"{SBOM_LINE}-settle"):
         card = instance.run("get", f"Mandate:{name}", "--json")["card"]
         assert card["grants"] == "settle" and card["state"] == "active", card
-        assert card["valid_from"][:10] == submitted["intent"]["canonical_timestamp"][:10]
+        assert before <= datetime.fromisoformat(card["valid_from"]).date() <= datetime.now(UTC).date()
     # scope: observations lowered to the exact per-ClaimType scope KEV writes.
     kev = instance.run("get", "Mandate:security.kev-triage-settle", "--json")["card"]
     assert {item["claim_type"] for item in kev["scope"]} == {
@@ -263,10 +265,12 @@ def test_the_committed_kit_runs_the_supported_path_on_a_real_daemon(instance: In
     })
     (exposure,) = [c["claim"] for c in exposed["changes"]]
     (stale,) = instance.next_rows("claim_dependency_stale")
-    assert stale["subject_identity"] == f"Claim:{justification}", stale
+    assert stale["detail"]["claim"] == justification, stale
+    assert stale["subject_identity"].endswith("#justification")
     (pinned,) = stale["detail"]["stale_inputs"]
     assert pinned["pin_role"] == "based-on"
-    assert pinned["source_claim_identity"] == f"Claim:{exposure}", pinned
+    assert pinned["source_claim_identity"] == f"it.asset/{ASSET}#exposure", pinned
+    assert stale["repair"]["arguments"]["ref"] == exposure
 
     # -- 3. Upgrading the package moves the old release's judgment out of the view.
     document = json.loads(DEMO_SBOM.read_bytes())
@@ -286,17 +290,16 @@ def test_the_committed_kit_runs_the_supported_path_on_a_real_daemon(instance: In
     # vulnerabilities.
     import inventory
 
-    regrant = instance.root / "regrant.json"
-    regrant.write_text(json.dumps({
+    regrant = definition_write({
         "kind": "change_set",
         "rationale": "Settle the SBOM's scope observations; new Subjects go to review.",
         "members": [{
             "kind": "procedure_mandate", "name": f"{SBOM_LINE}-settle", "line_name": SBOM_LINE,
             "grants": "settle", "expires": "90d", "scope": "observations",
         }],
-    }))
-    regranted = instance.run("authoring", "submit", str(regrant), "--no-accept", "--json")
-    instance.approve(regranted["outcome"]["proposal_id"])
+    })
+    regranted = instance.write("regrant", dict(regrant, accept="never"))
+    assert regranted["status"] == "awaiting_approval"
 
     build = instance.root / "osv-build"
     shutil.copytree(

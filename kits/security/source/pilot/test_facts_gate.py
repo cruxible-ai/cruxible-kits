@@ -373,7 +373,7 @@ def test_a_judgment_pinning_the_facts_holds_comes_back_when_the_fact_weakens(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """rests_on alone brings nothing back (core does not act on it); a judgment that
-    also pins the fact (``based_on`` ``security.code_fact/<id>#holds``, Cruxible 0.6)
+    also pins the fact (``based_on`` ``security.code_fact/<id>#holds``, Cruxible 0.8.1)
     stays quiet while the fact holds and is listed by ``next`` as
     ``claim_dependency_stale`` once ``holds`` is set to ``partly``."""
 
@@ -401,8 +401,10 @@ def test_a_judgment_pinning_the_facts_holds_comes_back_when_the_fact_weakens(
 
     weakening = set_holds(instance, tmp_path, fact, "partly")
     stale = _next_rows(instance, tmp_path, "claim_dependency_stale")
-    assert [row.subject_identity for row in stale] == [f"Claim:{claim}"], stale
-    assert holds_claim(weakening) in str(stale[0].detail), stale[0].detail
+    assert [row.detail["claim"] for row in stale] == [claim], stale
+    (pin,) = stale[0].detail["stale_inputs"]
+    assert pin["source_claim_identity"] == f"{fact}#holds"
+    assert stale[0].repair.arguments["ref"] == holds_claim(weakening)
 
 
 def test_a_judgment_on_two_weakened_facts_is_listed_once_with_both_causes(

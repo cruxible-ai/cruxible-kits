@@ -12,31 +12,28 @@ live rather than assuming them here.
 
 ## 1. Pick the authoring surface
 
-1. **Typed Python SDK** whenever you can run Python. `cruxible python` runs a
-   script with the CLI's own interpreter and connection, in any repository,
-   whatever that repository's own Python or venv. `.cruxible/world.pyi` types
-   the instance's kinds, fields and enum members, so names come from the
-   instance and a misspelling fails before the wire:
+1. **Typed Python SDK** with Cruxible 0.8.1. Generate `.cruxible/schema.py`
+   from this instance, then run scripts with the CLI's interpreter.
 
    ```bash
+   cruxible stub --out .cruxible/schema.py
    cruxible python - <<'PY'
-   from typing import TYPE_CHECKING, cast
    from cruxible_client import Cruxible
-   if TYPE_CHECKING:
-       from world import World
+   from schema import Asset
+
    with Cruxible.connect() as cx:
-       w = cast("World", cx.world())
-       print(w.describe())
+       with cx.tx(because="Preview an inventory entry.", dry_run=True) as tx:
+           tx.put(Asset(slug="payments-api", title="Payments API", exposure="internal"))
+       print(tx.receipt)
    PY
    ```
 
-   `cruxible python --check SCRIPT` type-checks a script against the live
-   vocabulary before it writes. The typed path is
-   `w.<kind>.define(...).set(...).write(because=...)` for new Subjects (and
-   `w.<kind>["<id>"].set(..., because=...)` for existing ones); carry a notes
-   section as evidence with `cx.section(...)`. Pass `based_on=` directly on
-   `.set(...)` or `.add(...)` (on typed World drafts, edits, and Subjects, or on
-   `cx.set(...)` and `cx.changes(because=...)` batches).
+   Use `cruxible python --check SCRIPT` to check the generated types. In
+   `cx.tx`, use `tx.put` for new Subjects and `tx.update(asset.ref, ...)` to
+   patch an existing record read with `asset = cx.get(Asset, "payments-api")`.
+   Supply `cite=cite("NOTES.md", section=("Review",))` after importing
+   `cite` from `cruxible_client`. Pin judgments with
+   `based_on=[(asset, "exposure")]` when the exposure informed them.
 2. **MCP** when you have no code execution: the same verbs as tools.
 3. **CLI** for quick inspection and as a backup: `cruxible orient`,
    `cruxible next`, `cruxible write --example`, `cruxible proposal ...`.

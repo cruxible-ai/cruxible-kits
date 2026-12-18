@@ -72,7 +72,7 @@ Output::
      "routed":    [{rule, path}],
      "other_repo_runs", "results"}
 
-``sarif.findings`` is a ``@derive`` function (cruxible-provider-runtime 0.6):
+``sarif.findings`` is a ``@derive`` function (cruxible-provider-runtime 0.7):
 pure, no endpoint, its logs read as digest-checked ``CaptureView``s and its
 document's wire written by ``derived_capture``, observed at the latest log's time
 (never the clock), so a rebuilt build is a pure, non-widening move.

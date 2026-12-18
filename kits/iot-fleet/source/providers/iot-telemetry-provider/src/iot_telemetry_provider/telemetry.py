@@ -1,6 +1,6 @@
 """``telemetry.analyze``: hub telemetry batch + approved baselines -> one derived JSON document.
 
-Pure ``@derive`` function (cruxible-provider-runtime 0.6): no network, no clock,
+Pure ``@derive`` function (cruxible-provider-runtime 0.7): no network, no clock,
 identical output bytes for identical inputs.
 
 Each sensor entry in a hub batch carries raw integer samples (in the baseline's unit,

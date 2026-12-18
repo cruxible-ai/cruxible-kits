@@ -1,4 +1,4 @@
-# Security kit for Cruxible 0.6
+# Security kit for Cruxible 0.8.1
 
 This kit is a starting point, not a schema you have to adopt. It seeds an
 instance with security vocabulary, guidance Documents, reference pages and an
@@ -7,9 +7,10 @@ revise the kit's definitions, add your own, and adapt or replace its
 automation, all by ordinary authoring. Facts copied from sources settle
 automatically; judgments always need review.
 
-This release is kit version **1.4.0**, built for Cruxible **0.6** (0.6.0 or
-later) and provider protocol **2**; its own providers run on
-`cruxible-provider-runtime` 0.6.0 or later. It requires the base kit (`base` 1.0.0, which
+Kit **1.5.0** targets Cruxible **0.8.1** and provider protocol **2**.
+Its bundled providers use `cruxible-provider-runtime` 0.7.0. Before publication,
+use the local directory in place of `security:1.5.0` below.
+It requires the base kit (`base` 1.0.0, which
 `cruxible init` installs) for reading workspace files and fetching web pages.
 It covers two loops:
 
@@ -54,7 +55,7 @@ The kit needs three providers. Two are its own and ship inside it:
 `security-osv-provider` serves `security.sbom.components`,
 `security.osv.query` and `security.osv.match`, and `security-sarif-provider`
 serves `security.sarif.findings` (pure: no network, no clock). The third is
-general purpose: `cruxible-provider-web` 0.7.0 serves the base kit's
+general purpose: `cruxible-provider-web` 0.7.2 serves the base kit's
 `web.fetch` and `web.fetch.pages` (the KEV and EPSS reads). General-purpose
 providers are not bundled: the kit names the package at an exact version, and
 `kit add` installs that version from the package index (PyPI unless the
@@ -67,7 +68,7 @@ index access, see the isolated-deployment page of the Cruxible docs.
 
 ## Quickstart: zero authoring
 
-Cruxible 0.6 installs the kit as one proposal and adopts its automation from
+Cruxible 0.8.1 installs the kit as one proposal and adopts its automation from
 recipes the kit ships: you name values (`--param`), never edit JSON. In a Git
 workspace with the daemon running:
 
@@ -76,7 +77,7 @@ workspace with the daemon running:
 cruxible init --principal-id owner --require-independent-approval
 CRUXIBLE_PRINCIPAL_ID=reviewer cruxible proposal approve PROPOSAL_ID --yes
 # 2. Install the kit: ONE proposal (its providers and definitions together).
-cruxible kit add security:1.4.0 --commit
+cruxible kit add security:1.5.0 --commit --yes
 CRUXIBLE_PRINCIPAL_ID=reviewer cruxible proposal approve PROPOSAL_ID --yes
 # 3. Adopt the shared Lines and Runbooks, then one SBOM import per SBOM file.
 cruxible kit adopt security --yes
@@ -94,8 +95,8 @@ cruxible kit run security:export-vex -- --format openvex -o vex.openvex.json
 ```
 
 `PROPOSAL_ID` is the short id each command prints (12 hex characters; `cruxible
-proposal list --status open` lists them). A bare `cruxible kit add security
---commit` resolves `security:1.4.0` directly from `ghcr.io/cruxible-ai/kits`.
+proposal list --status open` lists them). A bare `cruxible kit add security`
+resolves the highest published release from `ghcr.io/cruxible-ai/kits`.
 
 `cruxible kit run security:init-plan` reads the workspace (SBOMs, SARIF files,
 lockfiles, Dockerfiles, the origin remote) and prints these commands with your
@@ -124,7 +125,7 @@ like any other. The rest of this README is the hand-authored path
 
 ## Install and first answers
 
-Use Cruxible 0.6 with its daemon running and a Git workspace selected:
+Use Cruxible 0.8.1 with its daemon running and a Git workspace selected:
 
 ```sh
 cruxible init --principal-id owner --require-independent-approval
@@ -133,9 +134,9 @@ cruxible init --principal-id owner --require-independent-approval
 CRUXIBLE_PRINCIPAL_ID=reviewer cruxible proposal approve PROPOSAL_ID --yes
 cruxible kit status --offline
 # Preview the install without writing or prompting:
-cruxible kit add security
+cruxible kit add security:1.5.0 --dry-run
 # The commit prints ONE proposal: the three providers and the kit's definitions.
-cruxible kit add security --commit
+cruxible kit add security:1.5.0 --commit --at OID
 CRUXIBLE_PRINCIPAL_ID=reviewer cruxible proposal review PROPOSAL_ID
 CRUXIBLE_PRINCIPAL_ID=reviewer cruxible proposal approve PROPOSAL_ID --yes
 cruxible kit status --offline
@@ -151,7 +152,7 @@ every provider's operations and network endpoints beside the definitions, and
 one approval activates them all. With one owner and self-approval (below) the
 same commit installs everything at once.
 `cruxible kit add security` resolves to the highest published release in
-`ghcr.io/cruxible-ai/kits` (currently `security:1.4.0`); pass `security:1.4.0`
+`ghcr.io/cruxible-ai/kits`; pass `security:1.5.0`
 to pin an exact tag, or a local directory path when developing from a checkout.
 
 `cruxible kit add PATH --dry-run` previews the plan without writing or
@@ -191,11 +192,8 @@ the principal for every command on this instance until `cruxible context use
 --principal owner` switches back. `cruxible next` lists what waits for review
 (`proposal_awaiting_approval`) when read as `reviewer`, each row with the
 command that approves it (`cruxible proposal approve ID --signer-id
-reviewer`, which also works from the owner's session). On an instance that
-was initialized without a reviewer, add one first and then the policy:
-`cruxible principal add reviewer --key-dir /outside/workspace/reviewer-keys
---signer-key OWNER_KEY --mode graph_write`, then `cruxible authoring example
-approval-policy > policy.json` and `cruxible authoring submit policy.json`.
+reviewer`, which also works from the owner's session). For a fresh instance, `cruxible init
+--require-independent-approval` creates both principals and the approval policy.
 
 The kit add proposal is planned against the instance as it was when it was
 proposed. If other writes land before the reviewer approves it, approval lands
@@ -211,6 +209,7 @@ where `init` installs the base kit, `kit add --commit` installs the kit, and
 the owner's own `proposal approve` signs and activates each proposal; nothing
 waits for a second principal.
 
+The commands below use `jq` to wrap the ordered members for `cruxible write`.
 Copy [automation.json](automation.json) to your workspace and tailor it before
 submitting. It is a template, never installed or submitted by `kit add`:
 
@@ -239,12 +238,13 @@ submitting. It is a template, never installed or submitted by `kit add`:
 - Set the one daily cron time in UTC (the `security.maintain-daily` Trigger,
   14:00 UTC as shipped; see [Schedule](#schedule)). There are no dates to edit:
   every Mandate is `"expires": "90d"` with no `valid_from`, so its window starts
-  when you submit the template and runs 90 days (Cruxible 0.6 stores both as
+  when you submit the template and runs 90 days (Cruxible 0.8.1 stores both as
   instants). Renew before then (`cruxible next` lists each as `mandate_expiring`).
 - Review the settlement scopes below before adopting them.
 
 ```sh
-cruxible authoring submit automation.json --no-accept --brief
+jq '{because: .rationale, definitions: .members}' automation.json > automation-write.json
+cruxible write automation-write.json --no-accept --json
 cruxible proposal list --status open
 # The reviewer (see Review above) reviews and approves it:
 CRUXIBLE_PRINCIPAL_ID=reviewer cruxible proposal review PROPOSAL_ID
@@ -415,7 +415,7 @@ lean kind for the deployment facts dependency judgments rely on, keyed by `slug`
 `title`, `owner` (the team that answers for it), `environment` (`prod`,
 `staging`, `dev`), `exposure` (ranked `isolated` < `internal` < `internet`)
 and `criticality` (ranked `low` < `medium` < `high` < `critical`). The two
-ranked fields are ordered enums (Cruxible 0.6), so queries compare and sort
+ranked fields are ordered enums (Cruxible 0.8.1), so queries compare and sort
 them by rank: `cruxible query it.asset --where 'criticality>=high' --order-by
 -exposure` lists the high and critical assets, internet-facing first (`where`
 `criticality__gte="high"` in the SDK). `security.inventory.asset`
@@ -446,7 +446,7 @@ asset.json`; the reviewer approves it like any other write):
 environment, exposure and criticality, ranked by deployment risk: the most
 exposed asset first, then the most critical, then KEV-listed, then EPSS; rows of
 an inventory with no asset come last. A judgment that relies on the asset pins
-the fields it relied on (Cruxible 0.6 `based_on`), so it stays quiet while they
+the fields it relied on (Cruxible 0.8.1 `based_on`), so it stays quiet while they
 hold and comes back on its own when one changes. For an internal-only service
 (`cruxible write judgment.json --no-accept`; the reviewer approves it):
 
@@ -486,19 +486,20 @@ live guidance. Pick the surface by what the agent can do:
 
 | Surface | For | Why |
 |---|---|---|
-| Typed Python SDK: `cruxible python` with `.cruxible/world.pyi` | coding agents, whenever Python runs | the instance's kinds, fields and enum members as types (`cruxible python --check` refuses a misspelling before the write), notes sections as evidence (`cx.section(...)`), pins with `based_on=`; runs with the CLI's own interpreter in any repository, whatever its own Python or venv |
+| Typed Python SDK: `cruxible python` with `.cruxible/schema.py` | coding agents, whenever Python runs | the instance's kinds, fields and enum members as types (`cruxible python --check` refuses a misspelling before the write), notes sections as evidence (`cite("NOTES.md", section=("Review",))`), pins with `based_on=`; runs with the CLI's own interpreter in any repository, whatever its own Python or venv |
 | MCP | agents with no code execution | the same verbs as tools |
 | CLI: `cruxible orient`, `cruxible next`, `cruxible write --example`, `cruxible proposal ...` | quick inspection, and as a backup | one command per read or write |
 
 ```bash
+cruxible stub --out .cruxible/schema.py
 cruxible python - <<'PY'
-from typing import TYPE_CHECKING, cast
 from cruxible_client import Cruxible
-if TYPE_CHECKING:
-    from world import World
+from schema import Asset
+
 with Cruxible.connect() as cx:
-    w = cast("World", cx.world())
-    print(w.describe())
+    with cx.tx(because="Preview an inventory entry.", dry_run=True) as tx:
+        tx.put(Asset(slug="payments-api", title="Payments API", exposure="internal"))
+    print(tx.receipt)
 PY
 ```
 
@@ -581,7 +582,7 @@ valid for 90 days from submission (`"expires": "90d"`):
 | `security.epss-triage` | `security.epss-triage-settle` (`scope: observations`) | Every EPSS ClaimType the Procedure writes (score, percentile, date), pinned at its digest: create/revise on extracted records |
 | `security.exposure-attention.unjudged`, `.contested` (and any per-inventory Line you add), `security.osv-unkeyed` | none (`max_authority: observe`) | Nothing: they only post inbox items, and change no accepted state |
 
-`scope: observations` (Cruxible 0.6) is one grant over every ClaimType a Line's
+`scope: observations` (Cruxible 0.8.1) is one grant over every ClaimType a Line's
 Procedure writes, lowered at submission to the same per-ClaimType scope you
 would write by hand; core refuses it for a Procedure that writes any ClaimType
 permitting `normative`, so it can never settle a judgment. Its
@@ -609,7 +610,7 @@ judged and stays in the worklists.
 ## Provider upgrades
 
 The kit's own pure operations (`sbom.components`, `osv.match`,
-`sarif.findings`) are `@derive` functions on `cruxible-provider-runtime` 0.6:
+`sarif.findings`) are `@derive` functions on `cruxible-provider-runtime` 0.7.0:
 each declares `effect: pure` with no endpoint, so a rebuilt build of the same
 operations is a pure, non-widening move. Install it with `cruxible provider
 install WHEEL --lock LOCK --dependency RUNTIME_WHEEL --move`: one proposal
@@ -630,7 +631,7 @@ move is core's rule, not the kit's:
   SBOM Line `scope: observations` without `subject_creation`, so a release that
   adds a package goes to review; that grant then survives every pure move with
   its enablement.
-- `kit add` and `kit upgrade` never keep settle, even for a pure build.
+- Upgrades through `kit add` never keep settle, even for a pure build.
 
 `test_cli_gate.py` runs exactly this on a real daemon: the shipped grants
 demote with `subject_creation`, and the SBOM grant without it keeps settle

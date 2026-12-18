@@ -57,215 +57,215 @@
       "path": "capture-contracts/security.sbom-components.json"
     },
     {
-      "artifact_digest": "sha256:24869eb5e040a0f7a5c93a8a86e96b9ecd52ad43702d0e5b500e070c15d58724",
+      "artifact_digest": "sha256:39de827699ae61a2a352c63608910fd03ad533f40d9240d7df00a463419f3dae",
       "path": "claim-types/it.asset/criticality.json"
     },
     {
-      "artifact_digest": "sha256:eb352cc5f6ce0e50bad0914704b6d43d23ae4ed7e59e8ef31630dd82387f0c24",
+      "artifact_digest": "sha256:8cee40db15007d4f1a0df7c4675c5101807c558cf01434279fb9a8fc52f54f96",
       "path": "claim-types/it.asset/environment.json"
     },
     {
-      "artifact_digest": "sha256:330a26099eafd498c32b67940b124e78b3cbfa8d00ae25496db53315cdf1261d",
+      "artifact_digest": "sha256:74979a16a296f5c40fef5010247e9924ea79fb2ab2853154d1de7eebde019f52",
       "path": "claim-types/it.asset/exposure.json"
     },
     {
-      "artifact_digest": "sha256:3d925a7049d6e9ac682eb810538f8c915fd3851e5690c0d4f686b83dbceb5f44",
+      "artifact_digest": "sha256:1122bef772ae65ee4ee486406c8dc1a83419f59d0f09cbb15bb5c0e51fd4301e",
       "path": "claim-types/it.asset/owner.json"
     },
     {
-      "artifact_digest": "sha256:19b7d9c5b72336a34765893cf253085c2ad7a97354df49c3b3105afae0fc6be9",
+      "artifact_digest": "sha256:89e131d0925c4584b95f6e4ad988da3edb0b950d77183ed7203e1a559a01d648",
       "path": "claim-types/it.asset/slug.json"
     },
     {
-      "artifact_digest": "sha256:32774f5c208c9a1533dd90ec44b5a6e383ac101e59c1655a07ba9e2f1f925bad",
+      "artifact_digest": "sha256:5d62f12f3805d82315033e3df905e0394a888d0707bffc606d8ca012bbb58a93",
       "path": "claim-types/it.asset/title.json"
     },
     {
-      "artifact_digest": "sha256:5930e867f68027f46b020bd462736efe89b4ddc75a25c7038bc840b63cdcd2ff",
+      "artifact_digest": "sha256:6d5322c9b5809ee5c92d65268d8738d441b753b89352db03a39134febda340c3",
       "path": "claim-types/security.app_exposure/justification.json"
     },
     {
-      "artifact_digest": "sha256:1174546d3b3a009804323a7b04a86fe9a5f990325429f44d1c7536c170f23ffb",
+      "artifact_digest": "sha256:2984178fe01d3389a3e78dc427f25af3ae9c3dab17292b22d89c5eab7a60bf6c",
       "path": "claim-types/security.app_exposure/occurrence.json"
     },
     {
-      "artifact_digest": "sha256:42e5f549db2fdcc47acd29bcfa7c0e591c43ab1b8132d9ddcc6755ab35907947",
+      "artifact_digest": "sha256:f89bc7c41176972e8e7052239472708d0fd1ec525a9903901c33004ae8793247",
       "path": "claim-types/security.app_exposure/rests_on.json"
     },
     {
-      "artifact_digest": "sha256:ce2094fd8fbe1288b5cb6ddb580cffc2a201cb1851f0915ec67a9335cbb646d9",
+      "artifact_digest": "sha256:c68808636450d0b6677653cc960bfe7ac7f89abfb9519313955504dbcf7cf049",
       "path": "claim-types/security.app_exposure/verdict.json"
     },
     {
-      "artifact_digest": "sha256:471c1d123a8306469bf6915bee555ef251ee0dedc013b5f82b9612667923569b",
+      "artifact_digest": "sha256:407e724cd6dc94ada33aecccb15b02f66fcda0050ec34652a40de7db043c421d",
       "path": "claim-types/security.app_exposure/vulnerability.json"
     },
     {
-      "artifact_digest": "sha256:15c8d4a2970fbff0df0b729fc3a70347e12f07557eed11a79432285e56145a25",
+      "artifact_digest": "sha256:64d49b7fd6206793a2adca0141ff83c8b88579b6dea98efe1b4028e5426e107f",
       "path": "claim-types/security.catalog/catalog_id.json"
     },
     {
-      "artifact_digest": "sha256:f1dd2beecba10480832741b6727afb3c49905d641d3f21e7b08cee73f4f9ecd5",
+      "artifact_digest": "sha256:a6cefae6a9392b56941885240f57a655ba92f47a91c1f81adacd9c6392aef796",
       "path": "claim-types/security.code_fact/category.json"
     },
     {
-      "artifact_digest": "sha256:326aa919c486fe7170cd29290b7b4dc8876ea04320bc531953513b20145d6879",
+      "artifact_digest": "sha256:5adb1bc8b94d791972b76e0119f03e18ff987c049fbf70f51ce9460c52880eaa",
       "path": "claim-types/security.code_fact/holds.json"
     },
     {
-      "artifact_digest": "sha256:fef382926e312923a173eb605f32e8e7cc7de1d6d83d24c7e7ec7b0adc0eccb9",
+      "artifact_digest": "sha256:03d1709037709a34f675a9dc118fc1f03645e33ff03e5758ba0da29f8926612d",
       "path": "claim-types/security.code_fact/repo.json"
     },
     {
-      "artifact_digest": "sha256:67bbf5f750fffa7a15b7774df00f0f0d22b776d207eee757d0a3fc094203abca",
+      "artifact_digest": "sha256:373d7b72a978bdc86b17a5efd7500756ee382da317ffa52825656a48aaaea755",
       "path": "claim-types/security.code_fact/topic.json"
     },
     {
-      "artifact_digest": "sha256:511b6826cf5434bb466ce9caf8fd4a36e36ed87c1a8de1ed5df3cb9d5987301a",
+      "artifact_digest": "sha256:63535286e8ca1be8f01389f12041f2824e2e2cd7de54a67c04fde71d9ccf0b5b",
       "path": "claim-types/security.component/affected_by.json"
     },
     {
-      "artifact_digest": "sha256:a4776f1f6821eb6e94067889e7a95f3ba395a2214dd7d53d96366228de365e08",
+      "artifact_digest": "sha256:4b013d8f2135757b61783b71be039a3553ee6c9034175849da51be4db58f4cc8",
       "path": "claim-types/security.component/purl.json"
     },
     {
-      "artifact_digest": "sha256:85332242cd9192f4a99737dcdf5995734c1359bd80e4b6d83d9e95b50e6e11b4",
+      "artifact_digest": "sha256:f5ea6fc47c076c711eceab2f92fc040d91b0848893fb1041d0279b56a991c70e",
       "path": "claim-types/security.coverage_unit/concern.json"
     },
     {
-      "artifact_digest": "sha256:9d2d55d7463391f9c4a8e13270d9da5044870c4203a01bfe94ba2fb1ef7722ef",
+      "artifact_digest": "sha256:35d39afb14f713f82b9f0755a23e0efac2593af2a66e8ea1617698fe333754e7",
       "path": "claim-types/security.coverage_unit/repo.json"
     },
     {
-      "artifact_digest": "sha256:2cbeef047e09a90863d7f0dccccd33db3f555799aa627a508af739017140f1fe",
+      "artifact_digest": "sha256:bf911e90bfaf9073ed9cfe97fa736315f75c41149b97f368a96eb371d44f6409",
       "path": "claim-types/security.coverage_unit/rests_on.json"
     },
     {
-      "artifact_digest": "sha256:00fb01d767c3bcf3a147a10dd05ed937b94531c736097807b40cda8950277e9b",
+      "artifact_digest": "sha256:79155acf9db8b599f3fc06b645d5e652953e78433540d350fb6116a7a2369b67",
       "path": "claim-types/security.coverage_unit/status.json"
     },
     {
-      "artifact_digest": "sha256:f8ab7b6dae2e2b0853bcc4568afecd55b8679492a975ae9ad70b3a1ac4e193b8",
+      "artifact_digest": "sha256:391d0b7a79f491ae15e600a4b1211d65b30d665f36e4b63dd324817789ca0ea4",
       "path": "claim-types/security.coverage_unit/surface.json"
     },
     {
-      "artifact_digest": "sha256:3ae1a8534f213678d0b71ea58e97e97eb058d90d973353176e83440b962b452d",
+      "artifact_digest": "sha256:e58a33b58b0e3ff5168a10f495c2b5f641b9edf989860004135a0ddc746e6d21",
       "path": "claim-types/security.exposure/component.json"
     },
     {
-      "artifact_digest": "sha256:19b0a630eae218865daf21d33293f456934e9786bdb76b33607d16f891ed3225",
+      "artifact_digest": "sha256:040552d653d1b9274a932ca4be07f5d4debbe6128d0804d950a3831b763c8fb1",
       "path": "claim-types/security.exposure/justification.json"
     },
     {
-      "artifact_digest": "sha256:9cbe02338b2a44aa957d742d618883dbaa673484f47f3da163118bc26e7b9029",
+      "artifact_digest": "sha256:d2a53b4417069869db14500f6cafc8b7de2b33d0611eb05b48b53ae8be4791ae",
       "path": "claim-types/security.exposure/vulnerability.json"
     },
     {
-      "artifact_digest": "sha256:3e6b61a4811224f5f7d21f7b783e6d60620dc0e0165807b2aadf212e8abcecd5",
+      "artifact_digest": "sha256:879df1df381113dc3aa73bda5d9b1618214c8fb5003a00c5abf9a4bb1d495731",
       "path": "claim-types/security.finding/fixed_by.json"
     },
     {
-      "artifact_digest": "sha256:3b2b5df7e9dcf628ef5dd69343578d01b456e39d45edb4b6b7b61dfb253dc68a",
+      "artifact_digest": "sha256:e5a2993977380001fce3b06e2ddc8af76453bfdf9ceb82ab5da0ddc04abd37d0",
       "path": "claim-types/security.finding/found_in.json"
     },
     {
-      "artifact_digest": "sha256:2ded78a5507f319b8fd3a6f09a622cb09311d7f66bc2614a2511616ce462397d",
+      "artifact_digest": "sha256:53807eb1d0c7104dea1d80666c85b456b5fdc63dc999faa9e65f09381193ce16",
       "path": "claim-types/security.finding/justification.json"
     },
     {
-      "artifact_digest": "sha256:ee9bae648ea4694f4aa8c35e06e1ea9450f0f37f8c5fd08dd736e5e130c0c975",
+      "artifact_digest": "sha256:430e9fd7568f232f4f82ba643633c81f0c31dbb336cf97a27898a8cfd363fe9c",
       "path": "claim-types/security.finding/locus.json"
     },
     {
-      "artifact_digest": "sha256:cbcd5b5c0cd276c30bcc406a381e8771041a208d0e186a621e90d15cf62584b3",
+      "artifact_digest": "sha256:5a068716ab8113cd824252f44f064889dc447c9949a64655a726ed309a9295a5",
       "path": "claim-types/security.finding/repo.json"
     },
     {
-      "artifact_digest": "sha256:7c11d10e5b80a6327e011fcf9b596f2124cf0597b6907facc0388a749d205fc3",
+      "artifact_digest": "sha256:eaa61406e25fff61a8a559b5f46b2d1a9f51a1f782f53b788f34b4fa232434bd",
       "path": "claim-types/security.finding/reported_at.json"
     },
     {
-      "artifact_digest": "sha256:6e5e5bac990d6ed3399ddde2860c74f668287d1360604d3f1fe0e1d1390ad8b7",
+      "artifact_digest": "sha256:4e24e238dabaef846db8fd34047601cb178a99ebfd48264583f8765a53ea0259",
       "path": "claim-types/security.finding/reported_by.json"
     },
     {
-      "artifact_digest": "sha256:567b5ebcba31187466a730001e71fdadf8b75c7ee2701ecb6f85cbf362a488fc",
+      "artifact_digest": "sha256:3a85913adac969ac77a2f912e40e11a6aa73a1756c4ee0c9f08c7e731103145d",
       "path": "claim-types/security.finding/rests_on.json"
     },
     {
-      "artifact_digest": "sha256:88ac11c4da7502a3fe830391477fb753cda669752b22976d63d292469267e5ea",
+      "artifact_digest": "sha256:591b105c6b44427f08c8e202f6d2ecf2ec96be05c692d39e35d918834bf2b176",
       "path": "claim-types/security.finding/rule.json"
     },
     {
-      "artifact_digest": "sha256:54cd6cda7962023f8f3ca4f1b4fd57f2d50f83a8f3e96708ed57b1237919b19f",
+      "artifact_digest": "sha256:bb6ddcbdb4f3a24c69273f3037492945e8c7285d9c668d4181ea77c508299ffe",
       "path": "claim-types/security.finding/severity.json"
     },
     {
-      "artifact_digest": "sha256:ffc1bdc7898c28f815908645c7c663d0943fd0b00da87fc43f7c87584f073fd8",
+      "artifact_digest": "sha256:4a3304f317d3bf7a730b51712d744af685c919478f80ffb2be3a30bf19259362",
       "path": "claim-types/security.finding/verdict.json"
     },
     {
-      "artifact_digest": "sha256:6cc5a50e56b6e96002e71ab8d3bb8781d8e3bed02715d34ab84aa9f9211f05e2",
+      "artifact_digest": "sha256:ecfb44fdfccb051986fb42f8c9505e2908d3d8285ccb8c49bc5ecbcb4413ceb0",
       "path": "claim-types/security.finding/verification.json"
     },
     {
-      "artifact_digest": "sha256:204052cba57ea100095d2dcf2f99860abd7f9082f316fd2ffca495ecfb67fdc2",
+      "artifact_digest": "sha256:59b0639e725583fbe231eaba544b495577664a1ef7ec3d01ae78e6cecf978c39",
       "path": "claim-types/security.finding/weakness.json"
     },
     {
-      "artifact_digest": "sha256:cda34b9cfd78fd0d7073eaecb5702764d85302b8935608e3079649dad515df82",
+      "artifact_digest": "sha256:153cce6882543959a93aef1e447266baa5a97668ac623a0f3ad2ca11b934386b",
       "path": "claim-types/security.inventory/asset.json"
     },
     {
-      "artifact_digest": "sha256:5654fbd4696c4fe42e14ec425de1ca5413ad84c86fdf744e60d929721991ebe3",
+      "artifact_digest": "sha256:114a01399b318e8833f5d226b66b30f2a5cc255b319bf29ba9242a255f8dac10",
       "path": "claim-types/security.inventory/inventory_id.json"
     },
     {
-      "artifact_digest": "sha256:e1b526bb6b5ecd34d837e129d6700ef22b5dc6d7dd1a20b5ff10512c04192b2c",
+      "artifact_digest": "sha256:f628219d0b843c8b5dc5423b7a12203e06e5a9d3e3494e8b7af0dbddb5611630",
       "path": "claim-types/security.occurrence/component.json"
     },
     {
-      "artifact_digest": "sha256:caa3bde97b57b12bc2eeaebf8437546074f96c2ba69c8cf2739c93ab26c9224a",
+      "artifact_digest": "sha256:827e9cd33fb38eaa188bf73d2d9779d44e502c6b9ded64b0410044f37a52327a",
       "path": "claim-types/security.occurrence/inventory.json"
     },
     {
-      "artifact_digest": "sha256:fdc5af6e81c0c453d73b421a2d8af9dba5bfdf98b042635a9282ccd48df425f8",
+      "artifact_digest": "sha256:bd668b9987bf9e9a16ec4bd93424e075eb97499adf60733fe72222d8949e8ba4",
       "path": "claim-types/security.occurrence/osv_package.json"
     },
     {
-      "artifact_digest": "sha256:5bce85117e09dbe805f7fa6d0939acdb687d5799da92ccf067a20da11d7d2216",
+      "artifact_digest": "sha256:fc12c4e1aefd426f174a71476411cb010556894109eb03ad9258450bfd6aa7c1",
       "path": "claim-types/security.occurrence/scope.json"
     },
     {
-      "artifact_digest": "sha256:ec95fb6c136e9c994936f4ad8865e48b78ed81b5762784a903f229e2a3ec24a3",
+      "artifact_digest": "sha256:99a1d821268ab06739b84132ac30e97fba64d5c93e83e17c78836741c74de89e",
       "path": "claim-types/security.vulnerability/cve_id.json"
     },
     {
-      "artifact_digest": "sha256:c7c91826673d95a34ddefa68641bd4d1b78fcd55368edb167cca165c6ac558e3",
+      "artifact_digest": "sha256:52492b0798d314bb84df06c87e6ea2176e7d3b8ad6b8fd0cefac7564831b9d32",
       "path": "claim-types/security.vulnerability/epss_percentile.json"
     },
     {
-      "artifact_digest": "sha256:8d575546bf95dce83fe71f971c38885e77f2d3630e8798f694fd67dba8b15870",
+      "artifact_digest": "sha256:da6e945956467f20f270abcaf5ad7aa5f7e438b60a090dc6bd2cab1aa21fdd26",
       "path": "claim-types/security.vulnerability/epss_score.json"
     },
     {
-      "artifact_digest": "sha256:fc4ca2f108d1756392349d7ac3da42e40628eb37fc383163e1790969fa4e844c",
+      "artifact_digest": "sha256:0797a694691f4ca5c007a88f6bc82cae556110441a947246fa739d7913f63b2c",
       "path": "claim-types/security.vulnerability/epss_score_date.json"
     },
     {
-      "artifact_digest": "sha256:b498918cb60ffca06c35a7b1ea11d9473f2c3b49b29507fb19ff20c5f65c9dbd",
+      "artifact_digest": "sha256:04702fa017093e61b837ce3d1ba95e4778c0380749a4ab97825264e0355aba5a",
       "path": "claim-types/security.vulnerability/kev_date_added.json"
     },
     {
-      "artifact_digest": "sha256:2eaa22246720660fea9399f3e0602e07dc53cabde356ec8ae3c601f04ec9e116",
+      "artifact_digest": "sha256:a94757d95d329aba02d44b74f3a619028f2a3cc107f44c262c55b062fb6d72f8",
       "path": "claim-types/security.vulnerability/kev_due_date.json"
     },
     {
-      "artifact_digest": "sha256:7390ad1531fba16a6357144227caa596db3e24c63894332d9ce6fd1f19954caf",
+      "artifact_digest": "sha256:f107fdbdcb5437cf6b9c56ddf9c0cf8810f2fc3adcb2ee260a1fceb606571f24",
       "path": "claim-types/security.vulnerability/kev_ransomware_use.json"
     },
     {
-      "artifact_digest": "sha256:6a3538367406ae23fb18e6951a3cdd452812c4b2f236b4cb7880dc3488bba69f",
+      "artifact_digest": "sha256:dd20b069da3666868ccb4cf7c3076395b37758c65e54a772bb1b02770a218afc",
       "path": "claim-types/security.vulnerability/listed_in.json"
     },
     {
@@ -815,7 +815,7 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "sha256:4eab2d3cf2fffd098da9fc644a99712132869a3500c9079c26614a80e88e2dc4"
+      "sha256": "sha256:7f0083cff67fde17270bb6626d889e6dbf7c2fe67e5bdca38146deecd5602dc4"
     },
     {
       "path": "automation.json",
@@ -825,7 +825,7 @@
     {
       "path": "examples/README.md",
       "role": "example",
-      "sha256": "sha256:1670f60941e6a4a82e36ae220e3106b48c6d1bf92f594bbfc2e9794e5d49ce0e"
+      "sha256": "sha256:4c7b0cb061df9db52590e38e242e7fd82edd90b963a879f6b09aa73b3e47bdae"
     },
     {
       "path": "examples/sarif/automation-sarif.json",
@@ -846,6 +846,11 @@
       "path": "examples/sboms/env_sbom.py",
       "role": "example",
       "sha256": "sha256:c9e42c706c03492e48fcb6d30a8b2f37a84bcab57f631bbe7eb81b7796a532eb"
+    },
+    {
+      "path": "examples/sboms/lockfile_sbom.py",
+      "role": "example",
+      "sha256": "sha256:6765c9f53b1495fb653bbff0facda7305957131200a7176d5edc827ebdad8f5a"
     },
     {
       "path": "examples/sboms/log4j-demo-app.cdx.json",
@@ -935,7 +940,7 @@
     {
       "path": "scripts/export_vex.py",
       "role": "script",
-      "sha256": "sha256:501d353347b8fba4d79708798ec1b405500d7c118c9b5407c976dcedf6d386f7"
+      "sha256": "sha256:81c67424d78a1693efa97cb91ea610ccc3a1afa01240ab6c2ed91939fe0dc5d4"
     },
     {
       "path": "scripts/init_plan.py",
@@ -945,7 +950,7 @@
     {
       "path": "skills/security-audit/SKILL.md",
       "role": "skill",
-      "sha256": "sha256:e4d7fe504540781dc412b2a4038744b9ce41e2bc967ab889c828f839b36fc30c"
+      "sha256": "sha256:d6b6b74ceb04eb5e9f2d73d2086df9bf1156dcf31139e08874e8fb6b503c4527"
     }
   ],
   "kit_id": "security",
@@ -955,13 +960,13 @@
   ],
   "provenance": {
     "coordinate": {
-      "compiler_digest": "sha256:5925eaa1f538489f6de2befc2bc44718d8d317eefa12a192d16af1f94c884dac",
-      "generation_root": "sha256:00b8827ee9c3718f89586609f5463f2d0f8594dafedfbe8be32b9b9ba7eecae8",
-      "git_oid": "a62014d81e76e43e11f1773d3c6d4195b710a523",
-      "semantic_root": "sha256:8ad622fde17489476b1c7cd89a214bf4a1f6d5794d2e1aec2b75ef6cf4c4a09b",
+      "compiler_digest": "sha256:e7955078fd63b90738733fbf78795fb08c74ba0ce15187c87c5b5477733eb1c5",
+      "generation_root": "sha256:0d2508e0a4494aeb230de54325196d49dc1a066b8184c05d290f11c9070533ab",
+      "git_oid": "df35f427400e91880149579ce9a1d6d3acb1c28a",
+      "semantic_root": "sha256:3fce01d7ea89189eef03a3f9d2f00705b53f7a6c7c4bde3f2183eb9a660fde13",
       "tag": "playbill-accepted-coordinate-v1"
     },
-    "instance_id": "inst_8c361a2c971f4571",
+    "instance_id": "inst_068fd20cb5a34464",
     "principal_id": "owner"
   },
   "providers": [
@@ -969,8 +974,8 @@
       "delivery": "index",
       "dependencies": [],
       "lock": {
-        "filename": "cruxible-provider-web-0.7.0.uv.lock",
-        "sha256": "sha256:bf9ccb3fe9acaa9a4652d885fcc2b649f543958c6dfc1bd2418e8c5674870f83"
+        "filename": "cruxible-provider-web-0.7.2.uv.lock",
+        "sha256": "sha256:a7273b018f08a47fee76bfeb415743f27feced6964bdbf13019f690020235b66"
       },
       "operations": [
         "search.web",
@@ -981,22 +986,22 @@
       ],
       "package": "cruxible-provider-web",
       "provider_id": "cruxible-provider-web",
-      "version": "0.7.0",
+      "version": "0.7.2",
       "wheel": {
-        "filename": "cruxible_provider_web-0.7.0-py3-none-any.whl",
-        "sha256": "sha256:fa866f39e2b191c8363f0866c2586f92b521d0c17819db8612305c80a50e49f5"
+        "filename": "cruxible_provider_web-0.7.2-py3-none-any.whl",
+        "sha256": "sha256:388de5ee13ae645333c0be102132e2b94a6c08184c3223ec3eaca29c64febfe9"
       }
     },
     {
       "dependencies": [
         {
-          "filename": "cruxible_provider_runtime-0.6.0-py3-none-any.whl",
-          "sha256": "sha256:dcdb2646e6abd7353dc9766be1f58d442f5b81e41237a710af3e4bc3b1bd4d5e"
+          "filename": "cruxible_provider_runtime-0.7.0-py3-none-any.whl",
+          "sha256": "sha256:b0788443e384855439ad89fbac12f31cc3361588724e116f1d3be6c6428ffca8"
         }
       ],
       "lock": {
         "filename": "security-osv-provider-0.2.0.dev0.uv.lock",
-        "sha256": "sha256:49bf816db2d2c7ebc2d938c26c38db5aadc69334befa56cd1965563bd5094625"
+        "sha256": "sha256:cef57b4b281ced56bf3aaf1b2047d3765b0bef7e7684798883a3a62613ccc9ab"
       },
       "operations": [
         "osv.match",
@@ -1008,19 +1013,19 @@
       "version": "0.2.0.dev0",
       "wheel": {
         "filename": "security_osv_provider-0.2.0.dev0-py3-none-any.whl",
-        "sha256": "sha256:4b8c1560143cd461a3695b87e91e61fe2d5eb4654a1fae7329d45dd5f75423d7"
+        "sha256": "sha256:3035c29581c51abf012f08803e8eb7a53982dede0512c21fbe01a4fdde37f7ae"
       }
     },
     {
       "dependencies": [
         {
-          "filename": "cruxible_provider_runtime-0.6.0-py3-none-any.whl",
-          "sha256": "sha256:dcdb2646e6abd7353dc9766be1f58d442f5b81e41237a710af3e4bc3b1bd4d5e"
+          "filename": "cruxible_provider_runtime-0.7.0-py3-none-any.whl",
+          "sha256": "sha256:b0788443e384855439ad89fbac12f31cc3361588724e116f1d3be6c6428ffca8"
         }
       ],
       "lock": {
         "filename": "security-sarif-provider-0.2.0.dev0.uv.lock",
-        "sha256": "sha256:d390661174d60963a765706c2b921d601eec7485649d022fc8eb58b04b401653"
+        "sha256": "sha256:0b3d43ca32d1b1ef5b3828a5282d85370bd8269d6c5cc3be4b0469634b17a0eb"
       },
       "operations": [
         "sarif.findings"
@@ -1030,7 +1035,7 @@
       "version": "0.2.0.dev0",
       "wheel": {
         "filename": "security_sarif_provider-0.2.0.dev0-py3-none-any.whl",
-        "sha256": "sha256:a84053d5bcbf5a57b8b1c86934ba8667a2f7ed106c174f839f4f75a1e5b51a22"
+        "sha256": "sha256:40824e17901b6aec22b74e8ce8fba9e6acfac2450dbfd2f86a4dd50d78b5d0fa"
       }
     }
   ],
@@ -1178,5 +1183,5 @@
     }
   ],
   "tag": "playbill-kit-manifest-v1",
-  "version": "1.4.0"
+  "version": "1.5.0"
 }

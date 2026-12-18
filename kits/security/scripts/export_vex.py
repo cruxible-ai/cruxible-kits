@@ -56,7 +56,7 @@ from typing import Any, Protocol
 from urllib.parse import quote, unquote
 
 TOOL = "cruxible-security-kit-vex"
-KIT_VERSION = "1.4.0"
+KIT_VERSION = "1.5.0"
 FORMATS = ("cyclonedx", "openvex")
 
 CONFIRMED = "security.confirmed_exposures"

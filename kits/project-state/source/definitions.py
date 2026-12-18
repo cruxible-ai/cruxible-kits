@@ -46,7 +46,7 @@ from cruxible_client.contracts.claim_type_inputs import (
 )
 
 KIT_ID = "project-state"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 OWNS = ("dev.", "project.")
 
 SHA = "^[0-9a-f]{40}$"

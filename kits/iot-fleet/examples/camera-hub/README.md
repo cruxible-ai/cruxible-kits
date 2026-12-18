@@ -1,4 +1,4 @@
-# Camera hub walkthrough (iot-fleet 2.1.0)
+# Camera hub walkthrough (iot-fleet 2.2.0, Cruxible 0.8.1)
 
 This 60-second walkthrough runs the `iot-fleet` telemetry Line (`fleet.telemetry-ingest`,
 `fleet.sensor-health`, `fleet.anomaly-ingest`, and `fleet.attention`) on a small edge camera
@@ -30,28 +30,30 @@ fleet: one central hub (`hub-north-01`) and three cameras (`cam-gate-01`, `cam-d
 mkdir camera-hub-demo && cd camera-hub-demo
 git init -q -b main
 cruxible init --principal-id owner
-cruxible kit add iot-fleet --commit
-
-# Fetch the verified kit files (including this example) into .cruxible/kits/iot-fleet
-cruxible kit pull iot-fleet --out .cruxible/kits/iot-fleet
+# Use a local checkout, or fetch the published release with
+# cruxible kit pull iot-fleet:2.2.0 --out ./iot-fleet
+KIT=/path/to/cruxible-kits/kits/iot-fleet
+cruxible kit add "$KIT" --commit --yes
+cruxible stub --out .cruxible/schema.py
+EXAMPLE="$KIT/examples/camera-hub"
 
 # 1. Seed the site, hub, 3 cameras, and approved operating baselines
-cruxible python .cruxible/kits/iot-fleet/examples/camera-hub/seed_fleet.py
+cruxible python "$EXAMPLE"/seed_fleet.py
 
 # 2. Adopt the telemetry Line and attention backbone
 mkdir -p telemetry
-cp .cruxible/kits/iot-fleet/examples/camera-hub/hub-batch-01.json telemetry/hub.json
+cp "$EXAMPLE"/hub-batch-01.json telemetry/hub.json
 cruxible kit adopt iot-fleet --yes
 cruxible kit adopt iot-fleet:telemetry --param name=hub --param relative_path=telemetry/hub.json --yes
 cruxible line enable fleet.sensor-health.hub fleet.anomaly-ingest.hub --runbook fleet.check
 
 # 3. Run Batch 1: single-sample spike on cam-gate-01 is filtered out, then pin a reviewed sign-off
 cruxible runbook run fleet.check
-cruxible python .cruxible/kits/iot-fleet/examples/camera-hub/seed_fleet.py --sign-off
+cruxible python "$EXAMPLE"/seed_fleet.py --sign-off
 cruxible next
 
 # 4. Drop Batch 2 and run again: sustained thermal fault + flatlined sensor wake cruxible next
-cp .cruxible/kits/iot-fleet/examples/camera-hub/hub-batch-02.json telemetry/hub.json
+cp "$EXAMPLE"/hub-batch-02.json telemetry/hub.json
 cruxible runbook run fleet.check
 # Landing Triggers settle fleet.sensor.status and fleet.anomaly observations in the background;
 # run fleet.attention once they land to post the new unjudged anomalies to the Line inbox:

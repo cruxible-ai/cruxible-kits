@@ -1,5 +1,8 @@
 # Car parts kit
 
+Version 2.1.0 for Cruxible 0.8.1. Before registry publication, substitute the
+local kit directory for `car-parts:2.1.0` in the commands below.
+
 ## What it is
 
 An example kit: a small parts catalog, the vehicles parts fit, and the notes
@@ -36,17 +39,30 @@ belongs in a document section the Claim cites.
 ## Install and first answers
 
 ```sh
-cruxible kit add car-parts:2.0.0                  # preview
-cruxible kit add car-parts:2.0.0 --commit --at OID
-cruxible set catalog.vehicle/honda-civic-2019 make Honda --because "Acme catalog 2026."
-cruxible set catalog.part/bp-1142 title "Front brake pads" --because "Acme catalog 2026."
-cruxible add catalog.part/bp-1142 fits catalog.vehicle/honda-civic-2019 --because "Acme catalog 2026."
+cruxible kit add car-parts:2.1.0                  # preview
+cruxible kit add car-parts:2.1.0 --commit --at OID
+cruxible stub --out .cruxible/schema.py
+cruxible python - <<'PY'
+from cruxible_client import Cruxible
+from schema import Part, Vehicle
+
+with Cruxible.connect() as cx:
+    with cx.tx(because="Acme catalog 2026.") as tx:
+        car = tx.put(Vehicle(name="honda-civic-2019", make="Honda"))
+        tx.put(Part(name="bp-1142", title="Front brake pads", fits=[car]))
+PY
 cruxible query --name catalog.parts_for_vehicle --param vehicle=honda-civic-2019
 ```
 
 The kit carries definitions only: no values, Lines or automation.
 
 ## Upgrading
+
+Version 2.1.0 exports the definitions with the active Core 0.8.1 Claim roles.
+Use the OID from the preview and include `--keep-local-edits` on both
+commands to retain local changes.
+
+### Earlier releases
 
 2.0.0 carries 1.1.0's definitions in the formats Cruxible 0.5 reads
 (ClaimType `cruxible-claim-type-v11`, SubjectKind `cruxible-subject-kind-v2`,
