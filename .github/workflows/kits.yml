@@ -4,36 +4,76 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Publishing runs only when started by hand until the kits namespace is
-  # ready to go public.
+  schedule:
+    - cron: "31 6 * * *"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish new kit versions from main after the pinned checks
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
-  kits:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-      - name: Install the kit tooling
-        # cruxible-client ships the artifact library; the core (cruxible) runs the
-        # format and acceptance checks `kit add` runs. Both pinned to the core
-        # release these kits are built for (0.6.0, from PyPI; the security kit's
-        # 1.4.0 template needs 0.6).
-        run: >-
-          uv venv &&
-          uv pip install
-          "cruxible-client==0.6.0"
-          "cruxible==0.6.0"
-      - name: Check every kit
-        run: uv run --no-project python scripts/kits.py check
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # The upgrade test archives the original iot-fleet 2.1.0 release.
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - name: Install the pinned kit tooling
+        run: |
+          uv venv --python 3.13
+          uv pip install cruxible==0.8.1 cruxible-client==0.8.1 cruxible-provider-runtime==0.7.0 pytest
+      - name: Verify generated registrations and automation
+        run: |
+          .venv/bin/python kits/security/source/providers/build_registrations.py --check
+          .venv/bin/python kits/security/source/pilot/template.py --check
+      - name: Install and validate every kit
+        run: .venv/bin/python scripts/kits.py check
+      - name: Test build inputs and the upgrade from Core 0.7.4
+        run: .venv/bin/python -m pytest -q scripts/test_build_kit.py scripts/test_kit_upgrade.py
+
+  latest:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - name: Check all releases against the latest Core on PyPI
+        run: |
+          uv venv --python 3.13
+          uv pip install --upgrade cruxible
+          .venv/bin/python scripts/kits.py check
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    needs: [check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: kits-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - name: Install the pinned registry client
+        run: |
+          uv venv --python 3.13
+          uv pip install cruxible-client==0.8.1
       - name: Publish new kit versions
-        if: github.event_name == 'workflow_dispatch'
         env:
           CRUXIBLE_REGISTRY: ghcr.io
           CRUXIBLE_REGISTRY_USERNAME: ${{ github.actor }}
           CRUXIBLE_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
-        run: uv run --no-project python scripts/kits.py publish
+        run: .venv/bin/python scripts/kits.py publish
