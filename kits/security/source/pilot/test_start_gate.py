@@ -47,7 +47,7 @@ def adopted_world(
 ) -> Any:
     """The kit's definitions, the committed template adopted VERBATIM, and its SBOM
     Line's file in the workspace. Every Mandate is ``expires: 90d`` with no
-    ``valid_from`` (0.6.0), so the window starts when the template is submitted and
+    ``valid_from`` (0.8.1), so the window starts when the template is submitted and
     runs on the daemon's own clock admit with no date edited. ``tailor`` edits the
     template first, as an adopter does (a Line's parameters, another SBOM Line)."""
 
@@ -550,7 +550,7 @@ def test_the_template_authors_and_the_start_runbook_has_no_order_problems(
         tree,
         KitBuildRequest(
             kit_id="security",
-            version="1.4.0",
+            version="1.5.0",
             owns=("it.", "security."),
         ),
         providers=providers,
@@ -712,7 +712,7 @@ def test_the_real_security_kit_builds_through_production_service_build_kit(
         instance,
         KitBuildRequest(
             kit_id="security",
-            version="1.4.0",
+            version="1.5.0",
             owns=("it.", "security."),
             providers=providers,
             automation_template=KitAutomationTemplate(
@@ -860,7 +860,7 @@ def test_a_truly_fresh_instance_kit_add_of_the_real_security_kit_succeeds(
         provider_path(provider.build) in tree for provider in bundle.manifest.providers
     )
     with consumer.accepted_history_reader() as history:
-        # Cruxible 0.6: one atomic change, the three provider registrations and the
+        # Cruxible 0.8.1: one atomic change, the three provider registrations and the
         # kit's definitions together. Registration schema 3: each provider carries
         # its own shapes, so no Contract change precedes them.
         assert int(history.sequence) - before_generation == 1

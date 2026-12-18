@@ -65,7 +65,7 @@ that inventory's current occurrences itself, so the derive reads no state.
 
 Pure: the output is a function of the SBOM bytes and the path; the result's
 observation time is the SBOM Capture's own, never the clock. The operation is a
-``@derive`` function (cruxible-provider-runtime 0.6): it declares ``effect: pure``
+``@derive`` function (cruxible-provider-runtime 0.7): it declares ``effect: pure``
 with no endpoint, receives the SBOM as a digest-checked ``CaptureView`` and writes
 the document's wire with ``CaptureView.derive``, so a rebuilt build is a pure,
 non-widening move (``provider install --move``).

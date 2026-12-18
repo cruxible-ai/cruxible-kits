@@ -12,7 +12,7 @@ with ``cruxible kit build`` and replaces the kit's manifest and ``artifacts/``
 with the export. The inert-file list is refreshed last; README and ``source/``
 are left as they are.
 
-Recipes and scripts (Cruxible 0.6, ``kit adopt`` / ``kit run``): a kit that
+Recipes and scripts (Cruxible 0.8.1, ``kit adopt`` / ``kit run``): a kit that
 declares them in ``source/recipes.json`` and ``source/scripts.json`` (JSON lists of
 the manifest's ``recipes`` and ``scripts`` entries, each ``path`` a file of the kit
 under ``recipes/`` or ``scripts/``) has them passed to ``kit build --recipes`` /
@@ -56,10 +56,22 @@ def _load(path: Path, name: str) -> ModuleType:
     return module
 
 
+def definition_write(change_set: dict[str, Any]) -> dict[str, Any]:
+    """Wrap authored members in a Core write without changing their order."""
+    return {"because": change_set["rationale"], "definitions": change_set["members"]}
+
+
+def capture_write(name: str, record: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "because": f"Install {name}",
+        "definitions": [{"kind": "capture_contract", "capture_contract": record}],
+    }
+
+
 class Session:
     """One scratch state root, daemon, workspace and command log."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, *, provider_index_url: str | None = None) -> None:
         self.root = root.resolve()
         self.root.mkdir(parents=True, exist_ok=False, mode=0o700)
         self.workspace = self.root / "workspace"
@@ -68,10 +80,16 @@ class Session:
         self.socket = self.root / "d.sock"
         if len(os.fsencode(self.socket)) >= 104:
             raise ValueError("Choose a shorter scratch path for the Unix socket")
+        self.provider_index_url = provider_index_url
         home = self.root / "home"
         home.mkdir()
-        self.env = {k: v for k, v in os.environ.items() if not k.startswith("CRUXIBLE_")}
+        self.env = {
+            k: v for k, v in os.environ.items() if not k.startswith("CRUXIBLE_")
+        }
         self.env.update(
+            UV_CACHE_DIR=os.environ.get("UV_CACHE_DIR", str(Path.home() / ".cache/uv")),
+            SOURCE_DATE_EPOCH="1794009600",
+            CRUXIBLE_CLI_INLINE="1",
             HOME=str(home),
             XDG_CONFIG_HOME=str(home / ".config"),
             XDG_CACHE_HOME=str(home / ".cache"),
@@ -88,7 +106,7 @@ class Session:
         )
         self.daemon: subprocess.Popen[bytes] | None = None
 
-    def command(self, *args: str) -> Any:
+    def command(self, *args: str, check: bool = True) -> Any:
         done = subprocess.run(
             [self.binary, *args],
             cwd=self.workspace,
@@ -109,17 +127,29 @@ class Session:
                 )
                 + "\n"
             )
-        if done.returncode:
-            raise RuntimeError(f"cruxible {' '.join(args)}:\n{done.stdout}{done.stderr}")
+        if check and done.returncode:
+            raise RuntimeError(
+                f"cruxible {' '.join(args)}:\n{done.stdout}{done.stderr}"
+            )
         try:
             return json.loads(done.stdout)
         except json.JSONDecodeError:
             return done.stdout
 
     def start(self) -> None:
-        subprocess.run(
-            ["git", "init", "-q", "-b", "main"], cwd=self.workspace, env=self.env, check=True
-        )
+        if not (self.workspace / ".git").exists():
+            subprocess.run(
+                ["git", "init", "-q", "-b", "main"],
+                cwd=self.workspace,
+                env=self.env,
+                check=True,
+            )
+        if self.provider_index_url:
+            config = self.state / "daemon/provider-runtime.json"
+            config.parent.mkdir(parents=True, exist_ok=True)
+            config.write_text(
+                json.dumps({"provider_index_urls": [self.provider_index_url]})
+            )
         with (self.root / "daemon.log").open("wb") as log:
             self.daemon = subprocess.Popen(
                 [
@@ -150,7 +180,13 @@ class Session:
             return
         try:
             self.command(
-                "server", "stop", "--state-root", str(self.state), "--timeout", "30", "--json"
+                "server",
+                "stop",
+                "--state-root",
+                str(self.state),
+                "--timeout",
+                "30",
+                "--json",
             )
         finally:
             try:
@@ -166,29 +202,43 @@ class Session:
             "owner",
             "--key-dir",
             str(self.root / "keys/owner"),
-            "--reviewer-key-dir",
-            str(self.root / "keys/reviewer"),
             "--workspace",
             str(self.workspace),
             "--json",
         )
 
     def submit(self, name: str, payload: dict[str, Any]) -> None:
+        self.write(name, definition_write(payload))
+
+    def captures(self, stage: str, records: dict[str, Any]) -> None:
+        for name, record in records.items():
+            self.write(f"{stage}.{name}", capture_write(name, record))
+
+    def write(
+        self, name: str, payload: dict[str, Any], *, dry_run: bool = False
+    ) -> Any:
         path = self.root / f"{name}.json"
         path.write_text(json.dumps(payload, indent=1) + "\n")
-        result = self.command("authoring", "submit", str(path), "--json")
-        if result.get("outcome", {}).get("status") != "landed":
-            raise RuntimeError(f"{name} did not land: {result}")
+        options = ["--dry-run"] if dry_run else []
+        result = self.command("write", str(path), *options, "--json")
+        if result.get("status") != ("would_accept" if dry_run else "accepted"):
+            raise RuntimeError(f"{name} did not pass: {result}")
+        return result
 
 
 #: Where a kit declares its recipes and scripts (build inputs, not shipped).
 RECIPE_SPECS = Path("source") / "recipes.json"
 SCRIPT_SPECS = Path("source") / "scripts.json"
 #: Each declaration list's option and the kit directory its files must sit under.
-ADOPTION_ROLES = (("--recipes", RECIPE_SPECS, "recipes"), ("--scripts", SCRIPT_SPECS, "scripts"))
+ADOPTION_ROLES = (
+    ("--recipes", RECIPE_SPECS, "recipes"),
+    ("--scripts", SCRIPT_SPECS, "scripts"),
+)
 #: A declared file's path: segments of letters, digits, ``_``, ``.`` and ``-``
 #: beneath its role directory, never ``.`` or ``..``.
-_DECLARED_PATH = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9._-]*(?:/[A-Za-z0-9_][A-Za-z0-9._-]*)*$")
+_DECLARED_PATH = re.compile(
+    r"^[A-Za-z0-9_][A-Za-z0-9._-]*(?:/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
+)
 
 
 def _declared_path(source: Path, spec: Any, role: str) -> str:
@@ -196,10 +246,14 @@ def _declared_path(source: Path, spec: Any, role: str) -> str:
 
     path = spec.get("path") if isinstance(spec, dict) else None
     if not isinstance(path, str) or not _DECLARED_PATH.fullmatch(path):
-        raise ValueError(f"{source}: {path!r} is not a normalized relative path inside the kit")
+        raise ValueError(
+            f"{source}: {path!r} is not a normalized relative path inside the kit"
+        )
     parts = path.split("/")
     if len(parts) < 2 or parts[0] != role or any(part in (".", "..") for part in parts):
-        raise ValueError(f"{source}: {path} is not a file under the kit's {role}/ directory")
+        raise ValueError(
+            f"{source}: {path} is not a file under the kit's {role}/ directory"
+        )
     return path
 
 
@@ -231,7 +285,9 @@ def adoption_args(kit: Path, workspace: Path) -> list[str]:
             if not isinstance(specs, list) or not specs:
                 raise ValueError(f"{source} must be a non-empty JSON list")
             paths = [_declared_path(source, spec, role) for spec in specs]
-            lists.append((option, relative, raw, [(path, held.read(path)) for path in paths]))
+            lists.append(
+                (option, relative, raw, [(path, held.read(path)) for path in paths])
+            )
     args: list[str] = []
     for option, relative, raw, files in lists:
         for path, content in files:
@@ -255,15 +311,24 @@ def build(kit: Path, scratch: Path) -> None:
         session.initialize()
         session.submit("definitions", source.change_set())
         if hasattr(source, "guidance_documents"):
+
             def _store_body(path: Path) -> str:
                 return session.command("body", "store", str(path), "--json")["digest"]
 
             for document in source.guidance_documents(_store_body):
                 name = document["identity"].removeprefix("document:")
                 doc_path = session.root / f"document.{name}.json"
-                doc_path.write_text(json.dumps(document, indent=1, sort_keys=True) + "\n")
+                doc_path.write_text(
+                    json.dumps(document, indent=1, sort_keys=True) + "\n"
+                )
                 result = session.command(
-                    "document", "propose", "--envelope", str(doc_path), "--name", name, "--json"
+                    "document",
+                    "propose",
+                    "--envelope",
+                    str(doc_path),
+                    "--name",
+                    name,
+                    "--json",
                 )
                 if result.get("outcome", {}).get("status") != "landed":
                     raise RuntimeError(f"document {name} did not land: {result}")

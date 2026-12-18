@@ -1,5 +1,5 @@
 """Capabilities, CaptureKinds, Procedures, provider registration, and adoption recipes
-for iot-fleet 2.1.0.
+for iot-fleet 2.2.0.
 
 Architecture:
 1. ``fleet.telemetry-ingest``: reads approved ``fleet.baseline`` rows -> reads one hub
@@ -361,7 +361,7 @@ def staged_capture_kinds() -> tuple[dict[str, dict[str, Any]], dict[str, dict[st
 def capabilities_change_set() -> dict[str, Any]:
     return {
         "kind": "change_set",
-        "rationale": "iot-fleet 2.1.0 telemetry capability, request/result Contracts, and "
+        "rationale": "iot-fleet 2.2.0 telemetry capability, request/result Contracts, and "
         "Procedure parameter Contracts.",
         "members": [*CAPABILITY_CONTRACTS, *CAPABILITIES],
     }
@@ -594,7 +594,7 @@ def procedures_change_set() -> dict[str, Any]:
         ProcedureInput.model_validate(member)
     return {
         "kind": "change_set",
-        "rationale": "iot-fleet 2.1.0 telemetry ingest, sensor health, anomaly ingest, and "
+        "rationale": "iot-fleet 2.2.0 telemetry ingest, sensor health, anomaly ingest, and "
         "observe-only attention Procedures.",
         "members": members,
     }
@@ -602,7 +602,7 @@ def procedures_change_set() -> dict[str, Any]:
 
 def provider_shapes() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     from cruxible_client.contracts.capabilities import capability_digest, parse_capability
-    from cruxible_client.contracts.capture_layouts import (
+    from cruxible_client.contracts.procedures.extract import (
         DeclaredCaptureKind,
         declared_capture_kind_digest,
     )

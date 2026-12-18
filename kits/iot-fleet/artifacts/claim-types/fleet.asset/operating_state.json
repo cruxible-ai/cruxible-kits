@@ -96,13 +96,12 @@
   "pins": [],
   "precedence": {
     "revisable_by_procedures": [
-      "environment_binding",
+      "normative",
       "observation",
       "derivation"
     ],
     "roles": [
       "normative",
-      "environment_binding",
       "observation",
       "derivation"
     ]

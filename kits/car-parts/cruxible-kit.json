@@ -5,79 +5,79 @@
       "path": "capture-contracts/playbill.coordinator-self-source-v1.json"
     },
     {
-      "artifact_digest": "sha256:737038aecb24e2c6cc253bcffdd45984d1a131218e681c169f0347ae2d1a63ca",
+      "artifact_digest": "sha256:129355577f24a418b79cae198ae3e36614435f9fc7b7f11bda04921079badbbf",
       "path": "claim-types/catalog.decision/amends.json"
     },
     {
-      "artifact_digest": "sha256:49d6bfa9241d17cae5559aee7fdb5b3b04389578e1abebf1aa2b2a55d7d0890a",
+      "artifact_digest": "sha256:43edfba31d7ae54deff686ca9eb9c4d99183f8600bcfcec10a8b2e96b290f08c",
       "path": "claim-types/catalog.decision/governs.json"
     },
     {
-      "artifact_digest": "sha256:8b23dc1918b548f8aab8cb5f642397e3b3935af61cf4d19d235133154d0bba82",
+      "artifact_digest": "sha256:de57b7f9d9fe314fb69268ea580526f99b5e3a9ea47812a49f9a3b2df14592a3",
       "path": "claim-types/catalog.decision/name.json"
     },
     {
-      "artifact_digest": "sha256:fcdf9e4fd46852bf4359cc43dc91992cfb4b018cb439ccfae1d0790f1b538ce0",
+      "artifact_digest": "sha256:a617a3d1c03f2892b0eee6c85ccc9b0a599806e0368af287369de05d139ebffa",
       "path": "claim-types/catalog.decision/status.json"
     },
     {
-      "artifact_digest": "sha256:fcb3722e68cac4a1565f084cfa9ce383235023dbdb09a639f05f33948ec21c7e",
+      "artifact_digest": "sha256:d57385cd877b734a2e591dcae090eaa2443f30a0678950d75af87d078a5f644f",
       "path": "claim-types/catalog.decision/summary.json"
     },
     {
-      "artifact_digest": "sha256:0bff65f603a7b6b8634d2a6ced172bbeb557588cb88ed5b07ad29e193abd3774",
+      "artifact_digest": "sha256:6288a9e5a2ec36188816fb2853d93423fab2e6c814ffa759dcecd4279c2d0c73",
       "path": "claim-types/catalog.note/about.json"
     },
     {
-      "artifact_digest": "sha256:d005159edfad18cbead2c6a90c5b578c5866e6d5bebacdc3c5db87dbdcca7a83",
+      "artifact_digest": "sha256:6d749b31daa0feab4d109828436abdfcab80d0d45f5453917a4e211dd8d33357",
       "path": "claim-types/catalog.note/name.json"
     },
     {
-      "artifact_digest": "sha256:82493d80dd901bd3a414348806b95758991ce20b0b07956efed027f9924d7505",
+      "artifact_digest": "sha256:d05a44ed02e2c029da5c963fc303643aa173580a968c605f6f8e1c60db129c70",
       "path": "claim-types/catalog.note/title.json"
     },
     {
-      "artifact_digest": "sha256:a2e399a9c8076ce1327fff7e2ee7912392248d810be49e36e30b0868384f910a",
+      "artifact_digest": "sha256:34b9012f29af4eab718fb980bbc7c9c0ba7fdd72514b5729ff7bac90cec113da",
       "path": "claim-types/catalog.part/category.json"
     },
     {
-      "artifact_digest": "sha256:6ccdf282fa5e0b6d6509faf106d13e4e8f9d2bb86aaa073a79a4f7c6109e8288",
+      "artifact_digest": "sha256:cba63d294399c2db038cdae1441470bda0b4acb18657e353995e3dacd23ff818",
       "path": "claim-types/catalog.part/fits.json"
     },
     {
-      "artifact_digest": "sha256:86286b2a68b698e398869ab332385a25a558873b7ef5fabf2481c6ad00df6d4a",
+      "artifact_digest": "sha256:3cb769d999f0becf4217ebe3100a6e1ca4044b8665e109644967442b46a95f1d",
       "path": "claim-types/catalog.part/name.json"
     },
     {
-      "artifact_digest": "sha256:be7f22e9b346cbfe02e5bb66b25908fe2ccb4a29d723742be24cb5062d0dcc8b",
+      "artifact_digest": "sha256:9b002c353118b5128055513098ea90e99f99c88c202dfb7bbba172ec178ec7ce",
       "path": "claim-types/catalog.part/price.json"
     },
     {
-      "artifact_digest": "sha256:36e7e8145fad9ac2e347775b38e6329a754fe361b9018cf125579dac6d76fc2d",
+      "artifact_digest": "sha256:913ce7bbeec7590e7082dd34409448c558069a60c453e195465ca588b46a5059",
       "path": "claim-types/catalog.part/replaces.json"
     },
     {
-      "artifact_digest": "sha256:c236ca63d6725fd7d43011303f00e261750523a1069709823cb7a6c6728a4c38",
+      "artifact_digest": "sha256:2e490de9b45f0721476bfaa8813f289f15cf74a168a72c7c4d5bbe67b6c6607b",
       "path": "claim-types/catalog.part/title.json"
     },
     {
-      "artifact_digest": "sha256:26aec4e85f916e273579baa7e29cdbb3d7e74859b58e81de805bc6e0d9a856b0",
+      "artifact_digest": "sha256:04809e5cdc3130b350de851cccd9f35645371a25e40cc97528b23bba915c74de",
       "path": "claim-types/catalog.part/weight_grams.json"
     },
     {
-      "artifact_digest": "sha256:99252e0b054d385f8900019bbc1eae6b8a3cb4d46727d1d4e493c7b1b07bbd99",
+      "artifact_digest": "sha256:2ea78dfd30b75e2fea3da14dcdd35b5a1bacf10428a95fa4c26c45e6713ea30f",
       "path": "claim-types/catalog.vehicle/make.json"
     },
     {
-      "artifact_digest": "sha256:22a94806e1e0937ae564d7db7b6b5e18bcb3918fd1c67d883f9c22ab301ba009",
+      "artifact_digest": "sha256:eeb854db54a73e89bc574ebfe9e7e27db4907c2ebf727336a1bdbbada30111b5",
       "path": "claim-types/catalog.vehicle/model.json"
     },
     {
-      "artifact_digest": "sha256:169a32de867d95087e599c71244e96f548850353b770801e2464c8498ce29ace",
+      "artifact_digest": "sha256:16a6fd8522f3dbc0f646319b8a2a7b39166a17197adddf03f38b3e7ef7bddd07",
       "path": "claim-types/catalog.vehicle/name.json"
     },
     {
-      "artifact_digest": "sha256:d204e2087c0fc7012d50f1ae7f695c0835e689270674c3bbbc5b4cbf0adb87b6",
+      "artifact_digest": "sha256:19d1e8bba6a4a81207f7a3bada985653c93963fff48c6d2ffb03b7b008ff79bd",
       "path": "claim-types/catalog.vehicle/year.json"
     },
     {
@@ -114,15 +114,15 @@
   ],
   "provenance": {
     "coordinate": {
-      "compiler_digest": "sha256:5b1e93a005c680b1709f9c58c6fba03ef8ff87f9ec4b38b1b7fab6fb04891be8",
-      "generation_root": "sha256:c921a5523e9171ddf0eed3461375ef09f6f8dc7cc3f3cd99f7472d8b2241f598",
-      "git_oid": "34f5e2a690f7e819ed528d203d6c7ab2e2be44aa",
-      "semantic_root": "sha256:6090afec799ac5dc89adbfd2966b6c1a29bde8c1765b378df4a133d2d08a322c",
+      "compiler_digest": "sha256:e7955078fd63b90738733fbf78795fb08c74ba0ce15187c87c5b5477733eb1c5",
+      "generation_root": "sha256:a8da558bc8ba6ff8ab55dcfdc26874202f649ce2d17a03f451361082ebf8231c",
+      "git_oid": "fd09caa6750bd3ded0c2a03026d125c5d811eb3f",
+      "semantic_root": "sha256:cd72350d077fbd6c75b2260ed9a9effee78c2e65e7ba54b31fe02d9999d90d52",
       "tag": "playbill-accepted-coordinate-v1"
     },
-    "instance_id": "inst_de98fea953864570",
+    "instance_id": "inst_401106dba0e5495f",
     "principal_id": "owner"
   },
   "tag": "playbill-kit-manifest-v1",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

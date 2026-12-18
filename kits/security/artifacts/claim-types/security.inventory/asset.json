@@ -18,6 +18,7 @@
         "admission": "direct",
         "attestation_requirement": "none",
         "capture_contract_families": [
+          "procedure_output",
           "workspace_file"
         ],
         "capture_contracts": [
@@ -56,13 +57,12 @@
   "pins": [],
   "precedence": {
     "revisable_by_procedures": [
-      "environment_binding",
+      "normative",
       "observation",
       "derivation"
     ],
     "roles": [
       "normative",
-      "environment_binding",
       "observation",
       "derivation"
     ]

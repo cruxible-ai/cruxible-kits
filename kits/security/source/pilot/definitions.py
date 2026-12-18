@@ -3,7 +3,7 @@
 Every definition the slice installs, as the authoring payloads a fresh instance
 accepts, in order:
 
-1. ``capture-kind.*.json``: the CaptureKinds (``capture-contract propose``),
+1. ``capture-kind.*.json``: the CaptureKinds (``write``),
    KEV's and EPSS's bytes the origin's JSON body, verbatim (D-R25), decoded as
    JSON; their layouts wait (``capture-layout.*.json``, step 3);
 2. ``vocabulary.json``: row Contracts, the ClaimTypes, the two SubjectKinds and
@@ -902,7 +902,7 @@ FINDINGS = [
 ]
 
 #: How long every automation Mandate stays valid, counted from the moment the change
-#: set is submitted: core 0.6.0 takes ``expires`` (a span) with no ``valid_from``, so
+#: set is submitted: core 0.8.1 takes ``expires`` (a span) with no ``valid_from``, so
 #: the template carries no dates for an adopter to edit.
 MANDATE_SPAN = "90d"
 
@@ -927,7 +927,7 @@ def observation_grant(
     subject_creation: Sequence[str] = (),
     subjects_expected: bool = False,
 ) -> dict[str, Any]:
-    """The one settle grant of a Line whose writes are all observations (0.6.0,
+    """The one settle grant of a Line whose writes are all observations (0.8.1,
     ``scope: observations``): core lowers it to the exact per-ClaimType scope the
     Line's pinned Procedure writes (creates and revises on extracted and measured
     records, retirements and inverses on complete absence), pinned at each

@@ -373,7 +373,7 @@ def test_a_judgment_pinning_the_facts_holds_comes_back_when_the_fact_weakens(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """rests_on alone brings nothing back (core does not act on it); a judgment that
-    also pins the fact (``based_on`` ``security.code_fact/<id>#holds``, Cruxible 0.6)
+    also pins the fact (``based_on`` ``security.code_fact/<id>#holds``, Cruxible 0.8.1)
     stays quiet while the fact holds and is listed by ``next`` as
     ``claim_dependency_stale`` once ``holds`` is set to ``partly``."""
 

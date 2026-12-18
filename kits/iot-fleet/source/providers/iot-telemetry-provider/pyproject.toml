@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{ name = "The Cruxible maintainers" }]
 dependencies = [
-  "cruxible-provider-runtime>=0.6.0",
+  "cruxible-provider-runtime>=0.7.0",
 ]
 
 [project.entry-points."cruxible.providers"]

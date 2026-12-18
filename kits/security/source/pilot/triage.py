@@ -836,7 +836,7 @@ def _key(kind: str, **parts: Any) -> list[dict[str, Any]]:
 
 
 def pin(subject: str, field: str) -> str:
-    """A ``based_on`` pin by slot (Cruxible 0.6): ``kind/id#field`` names that field's one
+    """A ``based_on`` pin by slot (Cruxible 0.8.1): ``kind/id#field`` names that field's one
     live Claim, which the write resolves at its base and pins at its exact version.
 
     Revising or retiring a pinned Claim (an SBOM rerun retiring a scope, KEV or EPSS

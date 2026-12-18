@@ -11,7 +11,7 @@ instance with `cruxible provider publish`:
     cruxible provider publish examples/camera-opencv/frame_health_provider.py
 
 Dependencies if you publish this provider:
-    cruxible-provider-runtime>=0.6.0
+    cruxible-provider-runtime>=0.7.0
     opencv-python-headless>=4.10
     numpy>=1.26
 """

@@ -256,7 +256,7 @@ def test_the_file_rule_admits_the_workspace_file_family() -> None:
             rule for rule in lowered[name].evidence_admission_policy.rules
             if rule.rule_id == "self"
         ]
-        assert list(self_rule.capture_contract_families) == ["workspace_file"], name
+        assert "workspace_file" in self_rule.capture_contract_families, name
     for record in findings.claim_type_records():
         for rule in record.get("evidence_admission_policy", {}).get("rules", []):
             assert not rule.get("capture_contract_families"), record["predicate"]

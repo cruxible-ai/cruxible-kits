@@ -12,7 +12,7 @@ The refusal Contracts are the providers' own and are written here. Nothing is
 installed on an instance from these copies; core fits them against the kit's
 capabilities when a Line binds a slot.
 
-The pure operations are ``@derive`` functions (cruxible-provider-runtime 0.6):
+The pure operations are ``@derive`` functions (cruxible-provider-runtime 0.7):
 each declares its own name, description, capability, Contracts, effect and
 refusals, and the table below must say exactly the same (``check_derives``,
 run before every write), so the registration and the code cannot drift apart.

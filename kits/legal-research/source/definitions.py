@@ -26,7 +26,7 @@ from cruxible_client.contracts.claim_type_inputs import (
 )
 
 KIT_ID = "legal-research"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 OWNS = ("legal.",)
 
 CLIENT = "legal.client"

@@ -5,151 +5,151 @@
       "path": "capture-contracts/playbill.coordinator-self-source-v1.json"
     },
     {
-      "artifact_digest": "sha256:2df17520697252037421a8fcce2d81962ff251830c5b802aee5f4025e814794f",
+      "artifact_digest": "sha256:ac49cbd696cfdb37a9513c39ba6e0f35eb4c7ebdef9edc7d0796d3a490f180bd",
       "path": "claim-types/legal.argument/distinguishes.json"
     },
     {
-      "artifact_digest": "sha256:8cc7a9e3b07cd4f0c1282e4c5eb1262d3bf604e3e0adce7c1e7ff83ddbd694b6",
+      "artifact_digest": "sha256:166f0d591b03c6beca0a7abaaf1922421cc9de995567ec53996d59e5dd0df23e",
       "path": "claim-types/legal.argument/matter.json"
     },
     {
-      "artifact_digest": "sha256:a3b344dfee7e09ca770f9156702319dd58f5b8dbbcb12bd63a1d2282f4a97ea5",
+      "artifact_digest": "sha256:d212f975cfff189c0b6e571f6da33e4c4b30460ec7bf8aa6f2c8cb4df02ffb1f",
       "path": "claim-types/legal.argument/name.json"
     },
     {
-      "artifact_digest": "sha256:da891340b7ab7d11eaa1fbfb4e4544cc23d95cc2cb7fe19e9f69be036edcc766",
+      "artifact_digest": "sha256:6fc45c22fb95ae91bcb596970bf93b7bdc5b917d4ccf0dbffef02b16efddfaf8",
       "path": "claim-types/legal.argument/relies_on.json"
     },
     {
-      "artifact_digest": "sha256:c897e2b78f3ab9396d24323e27fc06d271d4ec3948bb091cd70732a1c8899b45",
+      "artifact_digest": "sha256:1203f03817ee2b2c9ea66191e0d2ebc03dc5fc632e7a2bf4d06f6a2e0a390d03",
       "path": "claim-types/legal.argument/status.json"
     },
     {
-      "artifact_digest": "sha256:4a3934043241ade32aad0b07daaf7c52a0351ca4523c301577a18ed345ab2c39",
+      "artifact_digest": "sha256:9b38d210d453edbaa809c0c5dc820c0d53162d51f6c3e24dfa89cd0221d1ae3d",
       "path": "claim-types/legal.argument/title.json"
     },
     {
-      "artifact_digest": "sha256:c8e8cda10d5172b22ab1c43b106ead16a8bab3e3e57219630d95671e5795a9f3",
+      "artifact_digest": "sha256:5e414db353d7c22614f769f8ae4a33b600dd79a7ef7ed7963663522a33ffc70f",
       "path": "claim-types/legal.case/caption.json"
     },
     {
-      "artifact_digest": "sha256:9a0a142d0d7af6e7775c1536af1160991fdb9ceed62bb142d91c6c1364b3acf6",
+      "artifact_digest": "sha256:f828ac25c65c00eb6eac463a6805dc614a65c40143cea758e357a0651533d035",
       "path": "claim-types/legal.case/citation.json"
     },
     {
-      "artifact_digest": "sha256:0d557f5caad25a3c194d7cc0203d9e8c7d6af19bafa81b2b3dec1ca9ee2b6ab6",
+      "artifact_digest": "sha256:cd28ac5931c0fb89f69bb658c6e091b2d81f7e9d111533fa0b97430a5aaf30a3",
       "path": "claim-types/legal.case/court.json"
     },
     {
-      "artifact_digest": "sha256:227d649f23727d884935be5509f0e97486efab937f03b38cdf8b6a35bc016f8a",
+      "artifact_digest": "sha256:2b82185e506da02e8b1dc1fe286878b4aae361487d09909edf50ee061ac7afaf",
       "path": "claim-types/legal.case/decided_on.json"
     },
     {
-      "artifact_digest": "sha256:77fe3e12190b7d4cf2cfbbff7f1724fa8b4fe703760a6b1ab7ec1ae8f06b7972",
+      "artifact_digest": "sha256:be8d85046e0dba48d67746c3ec0a1bbf29cb76335aeacca9ba05255e48884af1",
       "path": "claim-types/legal.case/name.json"
     },
     {
-      "artifact_digest": "sha256:c5e545b54cce3b4c2885f3b29087a40a836ddaf258953376bc0a1fa79a502cab",
+      "artifact_digest": "sha256:3d84be5102a891757eeb9c6f434b53b14132b7407268eb38e483653b439a354a",
       "path": "claim-types/legal.case/status.json"
     },
     {
-      "artifact_digest": "sha256:6080810490bac103cc0c0ae7b9eebe8c3834b7e4aec264b98f66fee5b5c8805c",
+      "artifact_digest": "sha256:6961d0dc485060e193406a625fbcbbfe559337beb48f90bac3b605f979206836",
       "path": "claim-types/legal.client/conflict_status.json"
     },
     {
-      "artifact_digest": "sha256:897593a4aa233ea4b33e77b9faf6a5f9c122bfe6017898a9ebf855796eaf3ed8",
+      "artifact_digest": "sha256:a309c94dab27918c13e243e71344f4afaa00fe71d01294e3f700756bceac7b96",
       "path": "claim-types/legal.client/entity_type.json"
     },
     {
-      "artifact_digest": "sha256:88b1a63fabce709f1b5a86ec991c62776a0325c5caf6520b5173e1933c2acb89",
+      "artifact_digest": "sha256:bf2a669aa2f179fb9594f2e502b140550ecaf9a6dc6cc1c5aa1a0bb116753f4f",
       "path": "claim-types/legal.client/name.json"
     },
     {
-      "artifact_digest": "sha256:2506aa99eeb42e56250a2ba76cdf19f9d96aaf901b1401e6b749a6a127552ee7",
+      "artifact_digest": "sha256:7a54b87a223812a668ad93472eb67faac460fe90e8f9f49391cb7279781e5da9",
       "path": "claim-types/legal.client/status.json"
     },
     {
-      "artifact_digest": "sha256:0f4aee3f1f8f2e173e3a7af41a3b4ec24515f9081e8cac1e7773f8a9b426c03b",
+      "artifact_digest": "sha256:cef737c9bf0357b690897587033471450097f6f31c3d8501f92b4d36eb679f71",
       "path": "claim-types/legal.client/title.json"
     },
     {
-      "artifact_digest": "sha256:1d598cdf6041386f940ab8112dafc6f9f4101994beb128931c735241f4f309e8",
+      "artifact_digest": "sha256:4d43c0723967e19e7dab1c3b9f79fce314c87ae991ab2d362d9819f3c87c7e83",
       "path": "claim-types/legal.court/jurisdiction.json"
     },
     {
-      "artifact_digest": "sha256:a62ecf40e5195574ab299e1f50fa39c3ab23826d7a51753cc1924b3006663d51",
+      "artifact_digest": "sha256:68fb6d49ecf8026418c2e02eaaa6ca3ed1661e9a7def1eb2e5577fb8b5eb8cc8",
       "path": "claim-types/legal.court/level.json"
     },
     {
-      "artifact_digest": "sha256:9202fc512e1fc06a4a616b55eba6d80db0e96c5ee8e7e6b93f01d67269d45a4d",
+      "artifact_digest": "sha256:b6943839bca76f0ab8219e8b0fbf7036031c4b33c0cb33ea94b2a32631498256",
       "path": "claim-types/legal.court/name.json"
     },
     {
-      "artifact_digest": "sha256:91da4ec7176f25c024ae3b6e90c1a8e07eeae15487d8c23e93ad26af65d954a7",
+      "artifact_digest": "sha256:e05b99d3385442617eb7d16a8b8e3812e4ce5aef410133379068fb862115a861",
       "path": "claim-types/legal.court/title.json"
     },
     {
-      "artifact_digest": "sha256:b660371b7aac0ec3f3910fbbf70b792b6d988c6283efe40516b96c1da0fe5bcd",
+      "artifact_digest": "sha256:107b1f270b6fae45a28b7235ddc4dc59e31643ab99face5be2ecb08a8511bf2f",
       "path": "claim-types/legal.holding/case.json"
     },
     {
-      "artifact_digest": "sha256:c69f32bc59a95be6ca1405fa5ba948653d7a199e29a3f94a93c51ceff3ed80b1",
+      "artifact_digest": "sha256:baa227a90e5aeda08e1f5ce83bfa3d40d96938931c825d7ee68de2e6c09fca35",
       "path": "claim-types/legal.holding/issue.json"
     },
     {
-      "artifact_digest": "sha256:4cf32f076b22aea05adade4de2d39d0cb0784b20782f4c978bc3ba237155878f",
+      "artifact_digest": "sha256:2c28fcf78e9a9fab878e833ac5f7b8356569d27f4cc6e6211d3dd4f82f00f086",
       "path": "claim-types/legal.holding/pin_cite.json"
     },
     {
-      "artifact_digest": "sha256:ff6bfb509a923eee5ddc948940b09373284b8e5469154acb57559b2f802c59dd",
+      "artifact_digest": "sha256:a0546a1f563790738948f10c5a540eb3962a7aa3cbce988af937512a51c0e977",
       "path": "claim-types/legal.holding/rule.json"
     },
     {
-      "artifact_digest": "sha256:bcc202b55f2c57b816900af821757ed25c95da60971c55d1c29c3f0873a007e5",
+      "artifact_digest": "sha256:67cac459ef8997e9005bca5a5a80c84e0c9fdabfc916061cfac1631970a3d741",
       "path": "claim-types/legal.holding/status.json"
     },
     {
-      "artifact_digest": "sha256:b006930e7959a3c6fdfa25ecabf41e551b374f1dfa535ae193d6c56aa2031532",
+      "artifact_digest": "sha256:ab5ef12e6ba367cda3115724c45017eb6ffdb55bdd6ba99d297910e86ea41d88",
       "path": "claim-types/legal.holding/weight.json"
     },
     {
-      "artifact_digest": "sha256:8c1b24629dcdbbba5afa804bc59414dd5b7ff048adf32022d684faef089760b5",
+      "artifact_digest": "sha256:0a948d35185bbf2016e7b412af80ae20cc86bc52e0f6109f5fd10c429f5ecc75",
       "path": "claim-types/legal.matter/client.json"
     },
     {
-      "artifact_digest": "sha256:143c18b26de0e21a68f421d0401df56ada0136bce2cc5c989b6ad08fd26b6b35",
+      "artifact_digest": "sha256:31d939e848bfea26da55310f922ced428135aaae3dd1a2096547e7e8ca203614",
       "path": "claim-types/legal.matter/forum.json"
     },
     {
-      "artifact_digest": "sha256:10e9f4a828a7cbd080be91bc8d7b40d5353f7cc9b0f4986288fe32192d990f1d",
+      "artifact_digest": "sha256:dc089bd556e3526f0f049ee59c7f753af03cdfb9110ad4fe5d3db7e9557aa9bc",
       "path": "claim-types/legal.matter/name.json"
     },
     {
-      "artifact_digest": "sha256:bbb2ea51b4fb7e6e3826cf4607130d9587db4ea8868f6c178fe9c0365db6e4f1",
+      "artifact_digest": "sha256:c839fa6f7d669edd27fd0a7515bb7313f333a437d33143211953b0e4d92c2b22",
       "path": "claim-types/legal.matter/stage.json"
     },
     {
-      "artifact_digest": "sha256:bae6421f40a21d68f6a2521ec8bb8bd00401bc5f075796187a86890ce686a130",
+      "artifact_digest": "sha256:28b5b6bfad6f41e58d98e8188bfcb37099a7ea3536288045f0c78c0bf02f1176",
       "path": "claim-types/legal.matter/title.json"
     },
     {
-      "artifact_digest": "sha256:3b92a4842f4673e6e2e17b00e2b513d3b895e194f249ff9a75e0daa051cd2672",
+      "artifact_digest": "sha256:4a9964fade583219cee4804d1bcbac97014bef1e3a83365a46babc08443e15e9",
       "path": "claim-types/legal.statute/citation.json"
     },
     {
-      "artifact_digest": "sha256:43ad63cb914ca454fad85ce08d4e6563b2745f6433bd920234d1d27dcd09e1ce",
+      "artifact_digest": "sha256:33c91bbcbdef9583aee52be81d3be0ebe154e479e868da57d608bc56c190fc5c",
       "path": "claim-types/legal.statute/jurisdiction.json"
     },
     {
-      "artifact_digest": "sha256:74714a3d74bf573b00cb3d32c5e6558610120f647b82a76f393edbb55d4005f0",
+      "artifact_digest": "sha256:277d0d2a46628914aaca90bf7e6a3ccbf8b30f86ccac785349511a8204ee2d54",
       "path": "claim-types/legal.statute/name.json"
     },
     {
-      "artifact_digest": "sha256:1193c966e43b513a92c59e2dd1ab3f5e9bcfa6fcda559c9b90d425bc4501a289",
+      "artifact_digest": "sha256:40d9c629b5764ab2702fba62fff4a888ab8305d77e945a805f0101485e7c2acc",
       "path": "claim-types/legal.statute/status.json"
     },
     {
-      "artifact_digest": "sha256:e9aa7ff28ac3d080d27c6c488e4e700ee728104f695c6c3fc5637f55b370058e",
+      "artifact_digest": "sha256:fc0f622085a9810a0efb811877f99c2b354a81833ba565c30d0166cd2e898e73",
       "path": "claim-types/legal.statute/title.json"
     },
     {
@@ -218,15 +218,15 @@
   ],
   "provenance": {
     "coordinate": {
-      "compiler_digest": "sha256:5925eaa1f538489f6de2befc2bc44718d8d317eefa12a192d16af1f94c884dac",
-      "generation_root": "sha256:bc450690213ed6216841a2aa176c8c8ea53bdcb9a50c53fdc6c5d8d008c28774",
-      "git_oid": "aaddbded35481002fe4a7c40c60ee6713bfa34ca",
-      "semantic_root": "sha256:bd89e399c2fe2e3e974451e03dcd080713ca8d82cd86da25e27b9f9b7a9d4bcc",
+      "compiler_digest": "sha256:e7955078fd63b90738733fbf78795fb08c74ba0ce15187c87c5b5477733eb1c5",
+      "generation_root": "sha256:71e723b9b634b79a4f7a8503aa88d954ef993556b459eb225ad53d4b2cf7fed2",
+      "git_oid": "7bd879021124da080c4acc622274999ddb560ccf",
+      "semantic_root": "sha256:4139796db408ced6ac2c1b89707c69d93c3576570b33055ca2d33c87f578356b",
       "tag": "playbill-accepted-coordinate-v1"
     },
-    "instance_id": "inst_fe7633fa3f8542c7",
+    "instance_id": "inst_e65cf87dd1384939",
     "principal_id": "owner"
   },
   "tag": "playbill-kit-manifest-v1",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

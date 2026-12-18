@@ -5,163 +5,163 @@
       "path": "capture-contracts/playbill.coordinator-self-source-v1.json"
     },
     {
-      "artifact_digest": "sha256:d7aee6ef7c290c4a4891fdf156f801562a8f24eafd9f11add317ce1d39deb374",
+      "artifact_digest": "sha256:49e65f9e18ba1e4ca0a5bd579e692914a83a030764b5e1a776d4e81182034efd",
       "path": "claim-types/dev.batch/belongs_to_track.json"
     },
     {
-      "artifact_digest": "sha256:45042be7a96721968ea6cf89990c4f4d3095640302c77518bab317f5fac67017",
+      "artifact_digest": "sha256:4dc9f91695ffedb1c90cd5de511c07de36b6fa1f3af98a090e9e112fad5f8de4",
       "path": "claim-types/dev.batch/blocked_by.json"
     },
     {
-      "artifact_digest": "sha256:ed1133b08cf2516499555e6926b65213413e09430437380292eef4168e3581ba",
+      "artifact_digest": "sha256:48da41fb5c95b3ec8a48dae3a20081eed88c480695aba9523bdda90c3b7b6f8f",
       "path": "claim-types/dev.batch/landed_at.json"
     },
     {
-      "artifact_digest": "sha256:b35355779d39a97854dabc904d7d03af5ab73c1983538031651b001c34be8ee4",
+      "artifact_digest": "sha256:26655f4e6656dce8bc3f7efd781f7a5ad20a27ced687f1ab25bae785b6dc588e",
       "path": "claim-types/dev.batch/slug.json"
     },
     {
-      "artifact_digest": "sha256:b340de87504c68c6624bb1331aed3d7b043cd1977f009f861b284cff3a3509e9",
+      "artifact_digest": "sha256:df86eadc786d35261f17a771e41871353e65ecaaafbc43184e00b8c053c2abef",
       "path": "claim-types/dev.batch/state.json"
     },
     {
-      "artifact_digest": "sha256:37b9644626db466965e6015e822547b693c831d4070f9ed63f7f31dee6c07030",
+      "artifact_digest": "sha256:eeaf409fdf8512ab7320604ee88298036a2147f8c5980fb91487871f80663adf",
       "path": "claim-types/dev.batch/tip.json"
     },
     {
-      "artifact_digest": "sha256:610693f9f207e40b5ead0d03d913cd298994b47792dd19e933d805fd55496eb9",
+      "artifact_digest": "sha256:45ed7868aa221bd9ebc30cc2235c550012ec459769337ee049d0837e26e3bb28",
       "path": "claim-types/dev.batch/verdict.json"
     },
     {
-      "artifact_digest": "sha256:ed41d7e3767c5da7d4bb1ead541d1b7e970c3fe9bdfff33d554468ad64de2398",
+      "artifact_digest": "sha256:3b7200b239434673b4d72595d29a18053b026fb4903e2753ed67bb29aa770bf5",
       "path": "claim-types/dev.card/closed_by.json"
     },
     {
-      "artifact_digest": "sha256:7c716d10f56e99ef106dd30cb5ba9f4cd7418a6870e90164d43428b2c3756a06",
+      "artifact_digest": "sha256:5e263ba12577831d49f11cbfdf8a62305f3d115e85a87cee0dd7fbf5f9053a6a",
       "path": "claim-types/dev.card/disposition.json"
     },
     {
-      "artifact_digest": "sha256:ebc9c0dd7b20383784acd2152035e819a987226eeead43c58fcda20188b3b126",
+      "artifact_digest": "sha256:53d32c18da0fbcbc9b350be68450df2c2a6e66ce7b3ed3edc49c6576aef0f9d6",
       "path": "claim-types/dev.card/lane.json"
     },
     {
-      "artifact_digest": "sha256:92cecf2300114131cc62a552642faff754a5818b09faf781f577acec347f3177",
+      "artifact_digest": "sha256:aaf4df34eb379d8951929fc6bd5277518272f6f657dc1bdbe30f694e9e5dcf69",
       "path": "claim-types/dev.card/slug.json"
     },
     {
-      "artifact_digest": "sha256:715d3acd68feec8f37a66c0aa89c2c401f6554323f4fee49469db78c4514f9e3",
+      "artifact_digest": "sha256:347472bdf9088a469865281a234679d118d03cb5445f3859dfb0294d83135d1b",
       "path": "claim-types/dev.decision/decided_in.json"
     },
     {
-      "artifact_digest": "sha256:de1b0bbd230ef5958ff70e6c1ed36b197451dc85c70ac8c2158b221027e07814",
+      "artifact_digest": "sha256:7d91f336897761d38bfcee619a4ca85dc3d065e512dccf59549824a248ce6669",
       "path": "claim-types/dev.decision/ruling.json"
     },
     {
-      "artifact_digest": "sha256:37ec4ab8e9b08a8837291ca84cffad512a4c21d0dd0b63cf43d2b0dcd96fb0a9",
+      "artifact_digest": "sha256:a8015cbeb72a0017fc68efb9abaafadffd5b2077e58783ce5cc2633c6f4b0f0f",
       "path": "claim-types/dev.decision/slug.json"
     },
     {
-      "artifact_digest": "sha256:911826f28e73a7023c5bb593b25c30ef0dfa3eb756c5ca4cc110cd27bfd98a77",
+      "artifact_digest": "sha256:9abd981986f686519cb983c02ea289ddc7e1100228e6e03916c80f5029715f5c",
       "path": "claim-types/dev.decision/standing.json"
     },
     {
-      "artifact_digest": "sha256:04be44da10ed96d9e2231775d8665622c5c6fb15797dc111739e456c153ed7e7",
+      "artifact_digest": "sha256:1192c3587a45000519b4841f72697cbd1a42c2a3a7c08a23200e21cd5029384d",
       "path": "claim-types/dev.law/origin.json"
     },
     {
-      "artifact_digest": "sha256:717b215de9918d47ba3ceade3d25d40fdc19e116edf1e1a2f0788e9e3f546877",
+      "artifact_digest": "sha256:9e2a8716c67b2c6311ec2739e7aecd7ea8838e6c396519c718b30a2c8b761c1b",
       "path": "claim-types/dev.law/slug.json"
     },
     {
-      "artifact_digest": "sha256:51d687dd07a3b4226f95ba4617425f83b1075f0706a5f0cb56ae1f6e604b32ac",
+      "artifact_digest": "sha256:1107115e9d00c3a632fd12f183911da7faa6e53a345d33be4a97668147024bdf",
       "path": "claim-types/dev.law/text.json"
     },
     {
-      "artifact_digest": "sha256:ce742f43400e447003399f7ea0f4d62eea328be3a1bb11d685b6d8609159e637",
+      "artifact_digest": "sha256:2ed4bf44a77965f116746c9ed84f808ecda2de942bb9a2b68a8f403cd976b873",
       "path": "claim-types/dev.product_feedback/finding_text.json"
     },
     {
-      "artifact_digest": "sha256:456b8ac621e37bb5b41ab1dd77aaa966fda8876c625a804d7729a15a4d9565c8",
+      "artifact_digest": "sha256:33274322b0ded1c8dd31ee1d3421d08d7e676e6aeeb4a957ba7efe7bf6683baf",
       "path": "claim-types/dev.product_feedback/follow_up.json"
     },
     {
-      "artifact_digest": "sha256:86c9df1eafed9cccf5017eda8f7e8eba152939344d0eef7602cdc1bce3f787fd",
+      "artifact_digest": "sha256:aa7a699637a9c0f0f7dae748863070b71fda14ef736b7751df278899f468adb5",
       "path": "claim-types/dev.product_feedback/slug.json"
     },
     {
-      "artifact_digest": "sha256:6aab0c1b9165423d766fdcd2ea655cd4b7accd011fca9e9f7177b78131a6289b",
+      "artifact_digest": "sha256:525be1fc87f58de4baf8e3bc28381c8a34495cef890303aa61141a4ea712c8a6",
       "path": "claim-types/dev.program/prose.json"
     },
     {
-      "artifact_digest": "sha256:f7dd328d744d90fbef38ca5507fa62bb165c172e0315342aa3c47cc287630e63",
+      "artifact_digest": "sha256:9d57527d3460acb02e346251663afb0cd6d4e06afc4d098536f22b1d0ef90b24",
       "path": "claim-types/dev.recommendation/rationale.json"
     },
     {
-      "artifact_digest": "sha256:44a36ac09de300588288a34274813705088cac9b8465e4ac5bd164e53917498c",
+      "artifact_digest": "sha256:ed5cf05082c03e2db137f692085a1e4f63196843c8153dc780834e508ea1990e",
       "path": "claim-types/dev.recommendation/rule.json"
     },
     {
-      "artifact_digest": "sha256:037c0dddaecd059e18783f1e923bec57e0d401503fa399173c32f88d2aaf9c8c",
+      "artifact_digest": "sha256:6e6ca723053a2bf2446ad8157be87fbb62b50b59dbef7a988ebf5d97865dc252",
       "path": "claim-types/dev.recommendation/slug.json"
     },
     {
-      "artifact_digest": "sha256:2c6beb1404ebbdbb9ec7c004b36c9b3eba48ab221fddcbba323eedd024851f08",
+      "artifact_digest": "sha256:af01ddfa48ccda6ee5dc8cd85629e9e65ce07e6a8523b36790dd45576f1c88e4",
       "path": "claim-types/dev.roadmap_item/adoption_state.json"
     },
     {
-      "artifact_digest": "sha256:2bb6fec68b7f8ac787c930104514fc82481b2fbf95c1b40ca3309f3b3ad46b91",
+      "artifact_digest": "sha256:90c86e5937dc3e14e35b1473a6394c61d14207c655f3ac8f9a051ef64144fd8f",
       "path": "claim-types/dev.roadmap_item/audit_baseline.json"
     },
     {
-      "artifact_digest": "sha256:6b7e40bff93808231931484991742f6cc138c8a1c16fa64385af0c7fb210c2b5",
+      "artifact_digest": "sha256:6382abe251ff94713ef30555b2b6f7ef919323e0b2db5c9bb6c8b2103d4170c4",
       "path": "claim-types/dev.roadmap_item/completion_criterion.json"
     },
     {
-      "artifact_digest": "sha256:7a5704d5f0d27e3cb5857e182780f2f94960a41ef31a26d02b96a7cb10538e08",
+      "artifact_digest": "sha256:97d180fc254a750c5d2567ab9f2d37068f3a9a5aaabb1e627ca3dee2d8b68a88",
       "path": "claim-types/dev.roadmap_item/historical_audit_class.json"
     },
     {
-      "artifact_digest": "sha256:06a1bb120fb92fb69fa1382c0771975012ee63dfddd79ee222839bd033ff2557",
+      "artifact_digest": "sha256:cfa842a77a537ccb72e8f54fcf96623c43d2b03de00064a2e20b587697dd605b",
       "path": "claim-types/dev.roadmap_item/implementation_state.json"
     },
     {
-      "artifact_digest": "sha256:dd50327503f8ac5230d15baf4eb9fbdd37deab9560b1204f5649b3a1f038d81d",
+      "artifact_digest": "sha256:1021da201a926c19c81436482f5faf23409d601a2db9dd33e4caed0e3b5c2f85",
       "path": "claim-types/dev.roadmap_item/justification.json"
     },
     {
-      "artifact_digest": "sha256:6a527865eb2a98963df2305aea4834a1f7c1f2a271680954323c4344e4bc247e",
+      "artifact_digest": "sha256:2d5fd6d1ed8a37bb781d93bc1933c22994bbb32d820cd1ae0250b2ad5acccac6",
       "path": "claim-types/dev.roadmap_item/original_recommendation.json"
     },
     {
-      "artifact_digest": "sha256:b40acb6992d361124103150da470523d89b6f22f0e44992926cbeb6e22f6fe71",
+      "artifact_digest": "sha256:8dac125fbc9598f06956a357a6efa1f92684a9ede031b69402d5878af0d77323",
       "path": "claim-types/dev.roadmap_item/proposed_release.json"
     },
     {
-      "artifact_digest": "sha256:376b8401d561d48e73684ffa3917458740db7da3ac9fc17db65bf8dc098737fd",
+      "artifact_digest": "sha256:7e79dbe2a6bacf5b503249948eeb161084b87efb7bcefa1b93637f5f3402ee7d",
       "path": "claim-types/dev.roadmap_item/reconciliation_note.json"
     },
     {
-      "artifact_digest": "sha256:cf4fbcbc589e788706a3e0be05092718cd7fec7ddf863475e254ab32ee20035a",
+      "artifact_digest": "sha256:ada8fbf03383bd0e21810a9cead4a4a2ced3814087a7310c7f267fcaf7491acc",
       "path": "claim-types/dev.roadmap_item/refines.json"
     },
     {
-      "artifact_digest": "sha256:ed23d63daa0cbda6b1db5f08f6c5db67b3b15d28d33e90969e5b3816bfe16ec4",
+      "artifact_digest": "sha256:6b460cc7e7f1182754a324fb691230957aaa214bd5564c83147cd4b4df0598a6",
       "path": "claim-types/dev.roadmap_item/slug.json"
     },
     {
-      "artifact_digest": "sha256:01dff3ea35004eace042210418179b8f749810a8d8f69ae9f84c50074991979c",
+      "artifact_digest": "sha256:272436e4ee119ad03004fd0530d7ed8972198a2d9913c73a2f466d785194ebc6",
       "path": "claim-types/dev.roadmap_item/strategic_bucket.json"
     },
     {
-      "artifact_digest": "sha256:102523feaa28430647935470e6ca50a65a44842bfcb7446e012a53a0831b3100",
+      "artifact_digest": "sha256:afba1df3f96f01ee8adc76256a45b4c2e4ef3462802e5f7431689ef969be85e1",
       "path": "claim-types/dev.roadmap_item/task_title.json"
     },
     {
-      "artifact_digest": "sha256:639e64d64db8df4ad02a1bce959d05a51df9bf42e79fceab2aabb612747c43a9",
+      "artifact_digest": "sha256:79aa8aa76b2a290adbd8018687136664f8e0faa828f33158122b15f233b6c747",
       "path": "claim-types/dev.track/slug.json"
     },
     {
-      "artifact_digest": "sha256:e24ab3cc66535afbdca0df798b6b18af0cda96cc27bccb09f48e448652db5eed",
+      "artifact_digest": "sha256:c21bf288b016d6620f58dae012bc7f411743b4f40a4cb01fa63be2990ba65418",
       "path": "claim-types/dev.track/status.json"
     },
     {
@@ -205,7 +205,22 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "sha256:6548c7b1c8e558d8989391a2e9b4a21e38f248bb986bbbf491e6b5ce4e41bdf9"
+      "sha256": "sha256:fa77c1cd9f573de23293bc5801c734ac5e0499ece5ccdb1d01fca926b7b3368d"
+    },
+    {
+      "path": "examples/session-handoff/README.md",
+      "role": "example",
+      "sha256": "sha256:f5235a6d821bee8173fab433a98253eef5d79790f6e58defa400003d7aa037f9"
+    },
+    {
+      "path": "examples/session-handoff/demo_handoff.py",
+      "role": "example",
+      "sha256": "sha256:29e94e40f9042bf8716c1539e0a9f79cabac4f73e118c44b807ec74144afa508"
+    },
+    {
+      "path": "skills/project-state/SKILL.md",
+      "role": "skill",
+      "sha256": "sha256:3c368250df98e6a5e6b84950546b576f392ec19776c5608f49e49a71fb90958c"
     }
   ],
   "kit_id": "project-state",
@@ -215,15 +230,15 @@
   ],
   "provenance": {
     "coordinate": {
-      "compiler_digest": "sha256:5b1e93a005c680b1709f9c58c6fba03ef8ff87f9ec4b38b1b7fab6fb04891be8",
-      "generation_root": "sha256:5b8261060da08e112dcc83723ecd0cf70213fd7f3ff98e72c91d2e9b671a354d",
-      "git_oid": "94bde7e56f104f1fa3a806c0e1a0cccfe42b94ae",
-      "semantic_root": "sha256:18a4b0da64317237e12c409a6b8442245729777bbb973ebbd89c0e5c24cf7123",
+      "compiler_digest": "sha256:e7955078fd63b90738733fbf78795fb08c74ba0ce15187c87c5b5477733eb1c5",
+      "generation_root": "sha256:2843bf44cbae483e3a1729fa2dab1720968662c18a5d5269a5b7ee220e06faeb",
+      "git_oid": "72d46670b08d85825714accbc072e819ed840049",
+      "semantic_root": "sha256:013d80a4f59aa4aba9053363d1f5ebf03b4d4303f816384f677f152535341081",
       "tag": "playbill-accepted-coordinate-v1"
     },
-    "instance_id": "inst_eb883721ce594025",
+    "instance_id": "inst_00cce7d5794d4046",
     "principal_id": "owner"
   },
   "tag": "playbill-kit-manifest-v1",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

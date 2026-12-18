@@ -9,8 +9,8 @@ file read and web fetch capabilities the Procedures' slots name.
 1. ``provider install`` of the web wheel (its lock and the runtime wheel beside it)
    and of security-osv-provider (``--osv-wheel``/``--osv-lock``); each carries
    its own copies of the shapes it serves, so nothing is accepted first;
-2. every CaptureKind, without its layout (``capture-contract propose``);
-3. the vocabulary and the kit's capabilities (``authoring submit``), then the
+2. every CaptureKind, without its layout (``write``);
+3. the vocabulary and the kit's capabilities (``write``), then the
    dependency kinds' layouts (each a successor that only adds the layout);
 4. Procedures, vulnerability Subjects and the Lines/Mandates;
 5. the dependency-judgment guidance Document (``../guidance/dependency.md``,
@@ -35,6 +35,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
@@ -42,19 +43,27 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+sys.path.insert(0, str(HERE.parents[3] / "scripts"))
+
+from build_kit import capture_write, definition_write  # noqa: E402
 import definitions as kit  # noqa: E402
 
 
-def cruxible(*args: str) -> str:
+def cruxible(*args: str, check: bool = True) -> str:
     done = subprocess.run(["cruxible", *args], capture_output=True, text=True)
-    if done.returncode != 0:
+    if check and done.returncode != 0:
         raise SystemExit(f"cruxible {' '.join(args)} failed:\n{done.stdout}\n{done.stderr}")
     return done.stdout
 
 
-def submit(path: Path) -> None:
-    out = cruxible("authoring", "submit", str(path), "--brief")
-    if "outcome: accepted" not in out:
+def submit(path: Path, *, capture: bool = False) -> None:
+    data = json.loads(path.read_bytes())
+    request = capture_write(path.stem, data) if capture else definition_write(data)
+    with tempfile.TemporaryDirectory() as scratch:
+        payload = Path(scratch) / path.name
+        payload.write_text(json.dumps(request))
+        out = json.loads(cruxible("write", str(payload), "--json"))
+    if out.get("status") != "accepted":
         raise SystemExit(f"{path.name} did not land:\n{out}")
     print(f"{path.name}: accepted")
 
@@ -87,10 +96,11 @@ def main() -> None:
             "cruxible-provider-web",
             "--commit",
             "--json",
+            check=False,  # Optional browser support can be unavailable.
         )
     )
     ready = {row["operation"]: row["installed"] for row in installed["operations"]}
-    if not (installed["registered"] and ready.get("web.fetch")):
+    if not (installed["registered"] and ready.get("web.fetch") and ready.get("web.fetch.pages")):
         raise SystemExit(f"web.fetch is not installed: {installed}")
     print(f"provider: {installed['build']} (web.fetch installed)")
     # -- Batch 2, dependency loop: security-osv-provider (sbom.components, osv.*).
@@ -141,12 +151,11 @@ def main() -> None:
 
 
 def propose_kinds(paths: Sequence[Path]) -> None:
-    """``capture-contract propose`` each record: a kind, or the layout its successor adds."""
+    """``write`` each record: a kind, or the layout its successor adds."""
 
     for path in paths:
         if path.is_file():
-            cruxible("capture-contract", "propose", "--input", str(path), "--commit")
-            print(f"{path.stem}: accepted")
+            submit(path, capture=True)
 
 
 def install_findings(payloads: Path, wheel: Path, lock: Path | None, runtime: Path) -> None:
