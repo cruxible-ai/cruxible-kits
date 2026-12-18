@@ -130,8 +130,11 @@ def main() -> None:
     propose_kinds(
         [args.payloads / f"capture-layout.{name}.json" for name in kit.capture_kinds()]
     )
-    for name in ("procedures", "watch", "automation"):
-        submit(args.payloads / f"{name}.json")
+    submit(args.payloads / "procedures.json")
+    watch = args.payloads / "watch.json"
+    if watch.is_file():
+        submit(watch)
+    submit(args.payloads / "automation.json")
     install_guidance(args.payloads, names=DEPENDENCY_GUIDANCE, references=False)
     if args.sarif_wheel is not None:
         install_findings(args.payloads, args.sarif_wheel, args.sarif_lock, runtime)

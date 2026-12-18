@@ -17,7 +17,7 @@ accepts, in order:
 5. ``automation.json``: the consumer's Lines and Mandates (a kit carries no
    authority; the instance that adopts it authors these; the kit's automation
    template adds the Runbooks and their one daily Trigger, ``template.py``);
-6. ``watch.json``: the vulnerability Subjects (state, not kit); the KEV Line
+6. Optional ``watch.json``: the vulnerability Subjects (state, not kit); the KEV Line
    creates the ``security.catalog/cisa-kev`` Subject on its first run.
 
 Batch 1 (``inventory.py``) adds the SBOM import and redefines the watch list:
@@ -1093,6 +1093,9 @@ def write_all(
     import capabilities
     import findings
 
+    vulnerabilities = list(dict.fromkeys([*watch, *(cve for _purl, cve in seeds)]))
+    if not vulnerabilities and (out / "watch.json").exists():
+        raise ValueError("Use a fresh payload directory to avoid installing an old watch.json")
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     # Every kit kind (the capabilities name the SARIF kinds too); the SARIF layouts
@@ -1104,14 +1107,15 @@ def write_all(
             path = out / f"{prefix}.{name}.json"
             path.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
             written.append(path)
-    vulnerabilities = list(dict.fromkeys([*watch, *(cve for _purl, cve in seeds)]))
     payloads = [
         ("vocabulary", vocabulary()),
         ("capabilities", capabilities.change_set()),
         ("procedures", procedures()),
         ("automation", automation(vulnerabilities, now=now, sboms=sboms)),
-        ("watch", watch_subjects(vulnerabilities)),
     ]
+    # An empty watch list creates no Subjects. Core refuses empty change sets.
+    if vulnerabilities:
+        payloads.append(("watch", watch_subjects(vulnerabilities)))
     if seeds:
         payloads.append(("seed", seed_affected_by(seeds, reason="recorded OSV answer")))
     for name, payload in payloads:
