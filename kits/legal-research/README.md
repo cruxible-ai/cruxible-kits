@@ -1,5 +1,8 @@
 # Legal research kit
 
+Version 2.1.0 for Cruxible 0.8.1. Before registry publication, substitute the
+local kit directory for `legal-research:2.1.0` in the commands below.
+
 ## What it is
 
 A starter vocabulary for case-law and statutory research: clients, matters,
@@ -47,25 +50,33 @@ to `holding.rule`, `holding.weight`, `holding.status`, and `argument.status`.
 
 ## Recording a judgment
 
+Run with `cruxible python` after installation. This example assumes the named
+records and the quoted line in the cited file already exist.
+
 An argument marked verified, pinned to the supporting holding it relies on:
 
 ```python
-from cruxible_client import Cruxible, FileEvidence
+from cruxible_client import Cruxible, Ref, cite
+from schema import Argument, Case, Holding, Matter
 
 with Cruxible.connect() as cx:
-    w = cx.world()  # closed types from .cruxible/world.pyi
-    w.legal.argument["acme-v-globex--motion-section-3b"].set(
-        status="verified",
-        because="Duty-of-care holding checked against the slip opinion.",
-        evidence=FileEvidence(file="memos/smith-v-acme.md#slip op. at 14"),
-        based_on=["legal.holding/smith-v-acme--duty-of-care#status"],
-    )
+    (argument,) = [a for a in cx.list(Argument, name="motion-section-3b")
+                   if a.matter == Ref(Matter, "acme-v-globex")]
+    (holding,) = [h for h in cx.list(Holding, issue="duty-of-care")
+                  if h.case == Ref(Case, "smith-v-acme")]
+    with cx.tx(because="Checked the duty-of-care holding against the slip opinion.") as tx:
+        tx.update(
+            argument.ref, status="verified",
+            cite=cite("memos/smith-v-acme.md", match="slip op. at 14"),
+            based_on=[(holding, "status")],
+        )
 ```
 
 ## Install
 
 ```sh
-cruxible kit add legal-research
+cruxible kit add legal-research:2.1.0 --commit --yes
+cruxible stub --out .cruxible/schema.py
 ```
 
 The kit carries definitions and review guidance only: no values, Providers,

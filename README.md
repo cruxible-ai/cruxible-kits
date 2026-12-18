@@ -10,14 +10,22 @@ kits/<id>/
   artifacts/...            the exact snapshot bytes, lineage-free
 ```
 
-## Using a kit
+## Using a kit with Cruxible 0.8.1
+
+From an initialized workspace, install a kit from this checkout. Substitute
+the Git OID from the preview. After publication you can use a registry name
+such as `project-state:2.1.0` in place of the directory.
 
 ```sh
-cruxible kit add project-state:2.0.0   # proposes the diff for this instance
-cruxible kit status
+cruxible kit add /path/to/cruxible-kits/kits/project-state --dry-run
+cruxible kit add /path/to/cruxible-kits/kits/project-state --commit --at OID
+cruxible kit status --offline
+cruxible stub --out .cruxible/schema.py
 ```
 
-`kit add` only proposes; approve and activate like any other change.
+An owner-only instance accepts the commit immediately. Under independent
+approval the reviewer inspects and approves the proposal. Use `cruxible python`
+with the generated schema and the examples in each kit's README.
 
 Supported: Linux x86-64 and macOS on Apple silicon; on Windows, use WSL2.
 
@@ -28,32 +36,36 @@ Supported: Linux x86-64 and macOS on Apple silicon; on Windows, use WSL2.
    (replace the directory's contents for a new version).
 2. List the kit's inert files in its manifest: `python scripts/kits.py files`. A
    kit's top-level Markdown (README.md, reference.md), `examples/` and `skills/<name>/`
-   travel in the bundle for its reader (`kit pull`, `kit docs`) but stay out of its
+   travel in the bundle for its reader (`cruxible kit pull`) but stay out of its
    content digest, so a docs fix keeps every definition digest (the image digest
    still changes, so a published version needs a patch bump). A skill installs as its
    own `<kit>-<skill>/` directory, so its relative links stay inside the kit's skills.
-3. Open a pull request. CI checks that every kit installs on the pinned core
-   (each artifact parses under the core's current formats and a `kit add`
-   preview in a throwaway instance passes; each refused artifact is named with
-   the core's refusal code), that it packs deterministically, and that a kit's generated reference (a kit with
-   `source/reference.py`) matches its definitions, that the
-   manifest lists the current inert files, and that skill links resolve once installed.
-4. Publishing (currently started by hand from the Actions tab) pushes each version
-   the registry does not hold to `ghcr.io/cruxible-ai/kits/<id>:<version>`. A published version never changes: a
-   different build under an existing version fails, so bump the version.
+3. Open a pull request. CI checks canonical artifacts, deterministic packing,
+   inert files, skill links and generated references. It commits each kit to a
+   fresh daemon, checks receipts and providers, and dry-runs the automation
+   template and each recipe with dependencies. The upgrade test needs Git
+   history through `c5b6b0e`, `uv` and PyPI to seed IoT 2.1.0 on Core 0.7.4.
+4. The daily check runs against the latest Core on PyPI. To release, run the
+   workflow manually on `main` with **publish** selected. Only that job can
+   push to `ghcr.io/cruxible-ai/kits/<id>:<version>`, after pinned checks pass.
+   A different build under an existing version fails, so bump the version.
 
 Check locally with `python scripts/kits.py check` (with the core package,
 `cruxible`, importable beside `cruxible-client`), and preview publishing with
-`python scripts/kits.py publish --dry-run`.
+`python scripts/kits.py publish --dry-run`. Select local kits with repeated
+`--kit NAME`, or pass `--kit-dir PATH` to check a directory from `kit pull`.
+Provider installs use PyPI unless you set `--provider-index-url URL` or
+`CRUXIBLE_KIT_CHECK_PROVIDER_INDEX_URL`. Repeat the flag for separate origins
+serving locked wheels, or separate URLs with spaces in the environment variable.
 
-## Security kit for Cruxible 0.6
+## Security kit for Cruxible 0.8.1
 
-Use the committed [security directory](kits/security/README.md) (kit 1.4.0)
+Use the committed [security directory](kits/security/README.md) (kit 1.5.0)
 for local installation. The registry tag becomes available after release.
 [Its release builder](kits/security/source/README.md) rebuilds the kit from
 its pilot definitions and the sources of its own OSV and SARIF providers,
-which it bundles with the provider runtime 0.6.0; the general-purpose web
-provider is named as the published `cruxible-provider-web` 0.7.0, which
+which it bundles with the provider runtime 0.7.0; the general-purpose web
+provider is named as the published `cruxible-provider-web` 0.7.2, which
 `kit add` installs from the package index. Retired
 1.3 authoring, upgrade gates and persistent self-dogfood recipes have been
 removed; the current pilot gates cover the supported path.

@@ -815,7 +815,7 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "sha256:2132b176bd152e28a1802975f8dbf4fd262a6c846acfbbf93b158f0946ad07fd"
+      "sha256": "sha256:7f0083cff67fde17270bb6626d889e6dbf7c2fe67e5bdca38146deecd5602dc4"
     },
     {
       "path": "automation.json",
@@ -825,7 +825,7 @@
     {
       "path": "examples/README.md",
       "role": "example",
-      "sha256": "sha256:c60870cea47b9bd4f2e3ac86ba87ed81b4f3edb072e3e7b520419d5af74342f0"
+      "sha256": "sha256:4c7b0cb061df9db52590e38e242e7fd82edd90b963a879f6b09aa73b3e47bdae"
     },
     {
       "path": "examples/sarif/automation-sarif.json",
@@ -950,7 +950,7 @@
     {
       "path": "skills/security-audit/SKILL.md",
       "role": "skill",
-      "sha256": "sha256:e4d7fe504540781dc412b2a4038744b9ce41e2bc967ab889c828f839b36fc30c"
+      "sha256": "sha256:d6b6b74ceb04eb5e9f2d73d2086df9bf1156dcf31139e08874e8fb6b503c4527"
     }
   ],
   "kit_id": "security",

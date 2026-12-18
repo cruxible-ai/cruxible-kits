@@ -1,4 +1,4 @@
-# Building the security kit for Cruxible 0.6
+# Building the security kit for Cruxible 0.8.1
 
 The release is the dependency loop in `pilot/`: SBOM import, OSV, KEV, EPSS,
 pair Subjects, triage queries and the governed dependency-judgment guidance;
@@ -6,22 +6,12 @@ and the audit extension (`pilot/findings.py`): code findings, coverage units,
 the SARIF import Procedures and provider, the audit Queries and the hunter,
 verifier and coverage guidance. The reference pages (`../reference/`) ship as
 plain kit files.
-The former 1.3 release's system-model/incident recipes, gates and upgrade variant
-have been retired. Kit version 1.4.0 (1.3.0 was never published) is built on
-Cruxible 0.6.0 with the same artifact format as 1.3.0 (capabilities, CaptureKind
-layouts, thin EXTRACT nodes, `requires: base`) and protocol-2 provider packages
-at registration schema 3; it adds `it.asset` (the build owns `it.` beside
-`security.`), and its automation template needs 0.6 (`expires`, `scope:
-observations`). Nothing here publishes it.
-
-From `kits/security`, use the Python interpreter with the target core and its
-client available. `PYTHONPATH` must include that core checkout, its `src`, its
-`packages/cruxible-client/src`, and the selected provider runtime's `src`.
-`cruxible` beside that interpreter (or `CRUXIBLE_BIN`) must use the same core.
+Kit 1.5.0 owns `security.` and `it.` and requires the base kit. Use a Python
+environment with Core and client 0.8.1 and provider runtime 0.7.0. The CLI next
+to that interpreter (or `CRUXIBLE_BIN`) must be the same Core version.
 
 ```sh
-python source/build_release.py /short/new/scratch --providers-checkout /path/to/cruxible-providers \
-    --published-wheels DIR   # until cruxible-provider-runtime 0.6.0 is on PyPI
+python source/build_release.py /short/new/scratch --providers-checkout /path/to/cruxible-providers
 ```
 
 The scratch directory must not exist. Its daemon socket requires a short path.
@@ -44,30 +34,15 @@ change the manifest's `bundle_digest`, never its `content_digest`.
 
 The kit's own providers, OSV and SARIF (each 0.2.0.dev0; their pure operations
 are `@derive` functions), are bundled: the kit carries their wheels and locks
-with the `cruxible-provider-runtime` 0.6.0 wheel their locks name by path. The
-general-purpose `cruxible-provider-web` 0.7.0 is a published dependency: `kit
-build --default-provider` records the published wheel's sha256 and the lock it
-embeds, the kit carries none of its files, and `kit add` installs it by name
-from the consumer's provider index (its own environment, on the runtime 0.5.0
-its lock pins). The builder downloads the published wheels from PyPI into
-scratch (or copies them from `--published-wheels DIR`) and refuses unless each
-has the sha256 `build_release` records (`PUBLISHED`, `WEB_RUNTIME`) and its
-package files are the reviewed source byte for byte. The providers checkout
-must be at `build_release.PROVIDERS_COMMIT` (`ca12589`, runtime 0.6.0), whose
-runtime source the 0.6.0 wheel is checked against; web and its runtime are
-checked against `WEB_COMMIT` (`b3fa37a`, where web 0.7.0 was published), read
-with `git archive`, and the web package vendored under
-`providers/cruxible-provider-web` (its `src/`, `pyproject.toml` and `uv.lock`,
-which must be the lock the published wheel embeds) must be that commit's copy.
-Runtime 0.6.0 is not on PyPI yet: `PUBLISHED` records the sha256 of the
-reproducible build of `PROVIDERS_COMMIT`'s runtime source (`uv build --wheel`
-with `SOURCE_DATE_EPOCH=1794009600` and hatchling 1.33.0, `dcdb2646…`), passed
-with `--published-wheels`; once PyPI serves 0.6.0, record the sha256 it
-publishes and rebuild. Each runtime wheel also sits beside its package in the
-build's scratch, so the automation-template check can seed the web build the
-template binds by name. Provider installation fetches locked
-registry dependencies from PyPI. No manual pip install or development
-environment is created.
+with the `cruxible-provider-runtime` 0.7.0 wheel their locks name by path.
+`cruxible-provider-web` 0.7.2 is an index dependency. Its published wheel
+embeds a lock that pins the same runtime. The builder downloads both wheels
+from PyPI or copies them from `--published-wheels DIR`. It verifies the pinned
+SHA-256 hashes, checks installed package files against commit
+`67eae5f64496f26585622c1ac7d65ee1c2c5208f` using `git archive`, and compares
+the vendored web `src/`, `pyproject.toml` and `uv.lock` byte for byte.
+The provider checkout can remain on another branch. Only `web.fetch` and
+`web.fetch.pages` are needed for this kit. Browser support is optional.
 
 The builder uses the public CLI to initialize a fresh publisher (which holds the
 base kit from `init`), install the three provider builds, author the CaptureKinds

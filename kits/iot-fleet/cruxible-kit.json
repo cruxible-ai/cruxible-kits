@@ -338,7 +338,7 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "sha256:a50fab53eda548395e3d0a46ff0c3a510ccb124ae5b90ebb7d76663e6e3ff368"
+      "sha256": "sha256:49aabe6d78e5b7faa8be9d974c166491576a0661924572cba31f37940275b9c1"
     },
     {
       "path": "automation.json",
@@ -348,7 +348,7 @@
     {
       "path": "examples/camera-hub/README.md",
       "role": "example",
-      "sha256": "sha256:98a77ddfb1d7ef6581036293be29ce077ee349255827b408650f014122c55a76"
+      "sha256": "sha256:aed83432545a55b1d5d580399a3830ad3473fdd8fb75e38105708f02ecbb9644"
     },
     {
       "path": "examples/camera-hub/hub-batch-01.json",
@@ -363,7 +363,7 @@
     {
       "path": "examples/camera-hub/seed_fleet.py",
       "role": "example",
-      "sha256": "sha256:c5838b4e336ffe1ea0bba16e04eca85cf0167de3d4076c3fc4462f14d5bfaeb6"
+      "sha256": "sha256:a19070f53c3c562616e5bad1c5d74d2ddde9f54431b829e817e8a88acc66433f"
     },
     {
       "path": "examples/camera-opencv/frame_health_provider.py",

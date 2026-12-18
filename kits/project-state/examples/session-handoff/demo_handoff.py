@@ -81,6 +81,7 @@ def seed() -> None:
                     completion_criterion="Setting persists across reloads.",
                 )
             )
+        assert tx.receipt is not None
         print(f"Database decision and two roadmap items: {tx.receipt.status}.")
 
 
@@ -100,6 +101,7 @@ def supersede() -> None:
                 ruling="Migrated from PostgreSQL 16 to SQLite with Litestream.",
                 cite=DB_SECTION,
             )
+        assert tx.receipt is not None
         print(
             f"Decision update: {tx.receipt.status}. Run `cruxible next` to see affected items."
         )

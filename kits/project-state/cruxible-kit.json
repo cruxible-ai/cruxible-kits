@@ -205,22 +205,22 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "sha256:fa77c1cd9f573de23293bc5801c734ac5e0499ece5ccdb1d01fca926b7b3368d"
+      "sha256": "sha256:7bebf02187964028e864120d9a3a77fc306f14a3a4ff33335a306a4161db3e9f"
     },
     {
       "path": "examples/session-handoff/README.md",
       "role": "example",
-      "sha256": "sha256:f5235a6d821bee8173fab433a98253eef5d79790f6e58defa400003d7aa037f9"
+      "sha256": "sha256:20d2b1235d2a64ae7f3fb864074a5613456ab93431ca55ee7956352cc08a6673"
     },
     {
       "path": "examples/session-handoff/demo_handoff.py",
       "role": "example",
-      "sha256": "sha256:29e94e40f9042bf8716c1539e0a9f79cabac4f73e118c44b807ec74144afa508"
+      "sha256": "sha256:02557358b1c863ce1aa36c165678074443cdd6670284b26f27b79580a57260d2"
     },
     {
       "path": "skills/project-state/SKILL.md",
       "role": "skill",
-      "sha256": "sha256:3c368250df98e6a5e6b84950546b576f392ec19776c5608f49e49a71fb90958c"
+      "sha256": "sha256:b2d97ddcb7912f93b98db48b2afbd7b8742aed566e6cfc51115340ebe38f070f"
     }
   ],
   "kit_id": "project-state",

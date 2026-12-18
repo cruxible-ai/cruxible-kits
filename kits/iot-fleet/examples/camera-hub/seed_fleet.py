@@ -1,6 +1,6 @@
 """Seed the camera-hub example fleet into the current workspace's Cruxible instance.
 
-Run after `cruxible init` and `cruxible kit add iot-fleet`:
+Run after `cruxible init` and installing iot-fleet 2.2.0 with its schema:
 
     cruxible python examples/camera-hub/seed_fleet.py
 
@@ -14,7 +14,7 @@ from __future__ import annotations
 import sys
 
 from cruxible_client import Cruxible, Ref
-from schema import Asset, Baseline, Firmware, Sensor, Site
+from schema import Asset, Baseline, CriticalityEnum, Firmware, Sensor, Site
 
 
 def seed() -> None:
@@ -42,12 +42,13 @@ def seed() -> None:
                 )
             )
             # Centi-degrees Celsius. The gate camera sits in direct sun.
-            for name, firmware, criticality, ceiling in (
+            devices: tuple[tuple[str, Ref[Firmware], CriticalityEnum, int], ...] = (
                 ("hub-north-01", hub, "critical", 6500),
                 ("cam-gate-01", camera, "high", 6000),
                 ("cam-dock-02", camera, "high", 5500),
                 ("cam-lot-03", camera, "medium", 5500),
-            ):
+            )
+            for name, firmware, criticality, ceiling in devices:
                 asset = tx.put(
                     Asset(
                         name=name,
@@ -79,6 +80,7 @@ def seed() -> None:
                         status="approved",
                     )
                 )
+        assert tx.receipt is not None
         print(
             f"North Yard (1 hub, 3 cameras, 4 sensors, 4 approved baselines): {tx.receipt.status}."
         )
@@ -109,6 +111,7 @@ def sign_off() -> None:
                 condition="healthy",
                 based_on=[(dock, "operating_state"), (baseline, "high")],
             )
+        assert tx.receipt is not None
         print(
             f"cam-dock-02 condition=healthy pinned to operating_state and baseline: {tx.receipt.status}."
         )

@@ -1,6 +1,6 @@
 # Examples
 
-Inputs for the security kit (Cruxible 0.6):
+Inputs for the security kit (Cruxible 0.8.1):
 
 | File | Meaning |
 |---|---|
@@ -8,7 +8,7 @@ Inputs for the security kit (Cruxible 0.6):
 | `sboms/cruxible-env.cdx.json` | A recorded Python environment inventory, not a statement of your current environment |
 | `sboms/env_sbom.py` | Write an inventory from the Python environment running it |
 | `sboms/lockfile_sbom.py` | Pure-stdlib CycloneDX 1.6 starter that reads `uv.lock`, `requirements.txt`, `package-lock.json`, `Cargo.lock`, and `go.mod` |
-| `sarif/automation-sarif.json` | A ready-to-submit SARIF intake for one scanner: the import Line, its Mandates (`expires: 90d`) and the attention Line with its landing Trigger |
+| `sarif/automation-sarif.json` | A SARIF intake template for one scanner: the import Line, its Mandates (`expires: 90d`) and the attention Line with its landing Trigger |
 | `sarif/semgrep-demo.sarif` | A Semgrep SARIF 2.1.0 log of a demo app (`github.com/example/demo-app`) with two findings: SQL injection in `app/db.py` and path traversal in `app/files.py` |
 
 The VEX exporter is the kit script `export-vex` (`cruxible kit run
@@ -31,8 +31,14 @@ cp /path/to/cruxible-kits/kits/security/examples/sboms/log4j-demo-app.cdx.json s
 Tailor the Line names and references and the daily UTC cron time; there are no
 dates to edit (every Mandate is valid for 90 days from submission). The SBOM
 Line must read `sbom.cdx.json` (or the workspace-relative path you choose).
-Submit with `cruxible authoring submit automation.json --no-accept`, review it
-and approve it (`cruxible proposal approve PROPOSAL_ID --yes`: on a one-owner
+Convert the template with `jq` and submit the definitions for review.
+
+```sh
+jq '{because: .rationale, definitions: .members}' automation.json > automation-write.json
+cruxible write automation-write.json --no-accept --json
+```
+
+Review and approve `proposal.proposal_id` (`cruxible proposal approve PROPOSAL_ID --yes`: on a one-owner
 instance your own approval activates it; under `independent_approval_required`
 a different principal approves), then run `cruxible runbook preview
 security.start`. Review its availability, order, settlement scopes and the
@@ -52,7 +58,8 @@ The SARIF intake needs no network. To try it with the demo log:
 mkdir -p scans
 cp /path/to/cruxible-kits/kits/security/examples/sarif/semgrep-demo.sarif scans/semgrep.sarif
 cp /path/to/cruxible-kits/kits/security/examples/sarif/automation-sarif.json automation-sarif.json
-cruxible authoring submit automation-sarif.json --no-accept
+jq '{because: .rationale, definitions: .members}' automation-sarif.json > sarif-write.json
+cruxible write sarif-write.json --no-accept --json
 # the reviewer approves it, then:
 cruxible line enable security.sarif-import.semgrep security.sarif-attention.semgrep
 cruxible line run security.sarif-import.semgrep
